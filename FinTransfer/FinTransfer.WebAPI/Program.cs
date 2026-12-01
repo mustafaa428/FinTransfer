@@ -1,13 +1,18 @@
+using FinTransfer.Application.Common.Behaviors;
+using FinTransfer.Application.Errors;
+using FinTransfer.Application.Features.Commands.Deposit;
+using FinTransfer.Application.Validation;
 using FinTransfer.Infrastructure.Context;
 using MassTransit;
 using Microsoft.EntityFrameworkCore;
 using Npgsql;
 using System.Data;
-using System.Reflection.Metadata;
+using System.Data.Common;
 using System.Text.Json.Serialization;
 
 var builder = WebApplication.CreateBuilder(args);
 
+#region Configuration
 builder.Configuration.Sources.Clear();
 builder.Configuration
     .SetBasePath(AppContext.BaseDirectory)
@@ -17,7 +22,9 @@ builder.Configuration
 
 var connectionString = builder.Configuration.GetConnectionString("DefaultConnection")
     ?? throw new InvalidOperationException("DefaultConnection bağlantı dizesi bulunamadı!");
+#endregion
 
+#region Controllers & Swagger
 builder.Services.AddControllers()
     .AddJsonOptions(options =>
     {
@@ -26,18 +33,38 @@ builder.Services.AddControllers()
 
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
+#endregion
 
-// EF Core & Dapper IDbConnection
-builder.Services.AddDbContext<AppDbContext>(options =>
-    options.UseNpgsql(connectionString));
-
+#region Persistence (EF Core & Dapper)
 builder.Services.AddScoped<IDbConnection>(_ => new NpgsqlConnection(connectionString));
 
-// MediatR (FinTransfer.Application assembly'sini tarar)
-builder.Services.AddMediatR(cfg =>
-    cfg.RegisterServicesFromAssembly(typeof(AssemblyReference).Assembly));
+builder.Services.AddDbContext<AppDbContext>((sp, options) =>
+    options.UseNpgsql((DbConnection)sp.GetRequiredService<IDbConnection>()));
+#endregion
 
-// MassTransit + RabbitMQ + EF Core Outbox
+#region MediatR, Behaviors & Manual Validators
+var applicationAssembly = typeof(DepositCommandHandler).Assembly;
+
+builder.Services.AddMediatR(cfg =>
+{
+    cfg.RegisterServicesFromAssembly(applicationAssembly);
+    cfg.AddOpenBehavior(typeof(ExceptionBehavior<,>));
+    cfg.AddOpenBehavior(typeof(ValidationBehavior<,>));
+});
+
+var validatorTypes = applicationAssembly.GetTypes()
+    .Where(t => t is { IsAbstract: false, IsInterface: false })
+    .SelectMany(t => t.GetInterfaces()
+        .Where(i => i.IsGenericType && i.GetGenericTypeDefinition() == typeof(IValidator<>))
+        .Select(i => new { Service = i, Implementation = t }));
+
+foreach (var validator in validatorTypes)
+{
+    builder.Services.AddScoped(validator.Service, validator.Implementation);
+}
+#endregion
+
+#region MassTransit & Outbox
 builder.Services.AddMassTransit(busConfig =>
 {
     busConfig.SetKebabCaseEndpointNameFormatter();
@@ -65,9 +92,11 @@ builder.Services.AddMassTransit(busConfig =>
         cfg.ConfigureEndpoints(context);
     });
 });
+#endregion
 
 var app = builder.Build();
 
+#region Middleware Pipeline
 app.UseSwagger();
 app.UseSwaggerUI(options =>
 {
@@ -78,5 +107,6 @@ app.UseSwaggerUI(options =>
 app.UseAuthorization();
 
 app.MapControllers();
+#endregion
 
 app.Run();

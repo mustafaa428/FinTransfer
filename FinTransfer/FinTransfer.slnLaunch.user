@@ -1,0 +1,19 @@
+[
+  {
+    "Name": "New Profile",
+    "Projects": [
+      {
+        "Path": "FinTransfer.Consumer\\FinTransfer.Consumer.csproj",
+        "Action": "Start"
+      },
+      {
+        "Path": "FinTransfer.Hangfire\\FinTransfer.Hangfire.csproj",
+        "Action": "Start"
+      },
+      {
+        "Path": "FinTransfer.WebAPI\\FinTransfer.WebAPI.csproj",
+        "Action": "Start"
+      }
+    ]
+  }
+]

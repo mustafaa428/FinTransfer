@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
-namespace FinTransfer.Domain.Entities.Base
+﻿namespace FinTransfer.Domain.Entities.Base
 {
     public abstract class BaseEntity
     {

@@ -1,5 +1,4 @@
 ﻿using FinTransfer.Domain.Entities.Base;
-using System.Security.Principal;
 
 namespace FinTransfer.Domain.Entities;
 

@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
-namespace FinTransfer.Domain.Enums
+﻿namespace FinTransfer.Domain.Enums
 {
     public enum Currency
     {

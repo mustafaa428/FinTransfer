@@ -129,7 +129,7 @@ static async Task SeedDatabaseAsync(AppDbContext dbContext, ILogger logger)
     {
         var tx = new Transaction(TransactionType.Deposit, amount, account.Currency, null, account.Id, desc);
         tx.MarkCompleted();
-        var entry = new LedgerEntry(tx.Id, account.Id, LedgerEntryDirection.Credit, amount, account.Balance);
+        var entry = new LedgerEntry(tx.Id, account.Id, EntryDirection.Credit, amount, account.Balance);
         tx.AddLedgerEntry(entry);
 
         initialTransactions.Add(tx);

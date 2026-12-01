@@ -14,6 +14,7 @@ public class AppDbContext : DbContext
     public DbSet<Account> Accounts => Set<Account>();
     public DbSet<Transaction> Transactions => Set<Transaction>();
     public DbSet<LedgerEntry> LedgerEntries => Set<LedgerEntry>();
+    public DbSet<DailySummaryReport> DailySummaryReports => Set<DailySummaryReport>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {

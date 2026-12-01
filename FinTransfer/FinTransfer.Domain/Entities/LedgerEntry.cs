@@ -11,7 +11,7 @@ public class LedgerEntry : BaseEntity
     public Guid AccountId { get; private set; }
     public Account Account { get; private set; } = null!;
 
-    public LedgerEntryDirection Direction { get; private set; }
+    public EntryDirection Direction { get; private set; }
     public decimal Amount { get; private set; }
     public decimal BalanceAfter { get; private set; }
 
@@ -20,7 +20,7 @@ public class LedgerEntry : BaseEntity
     public LedgerEntry(
         Guid transactionId,
         Guid accountId,
-        LedgerEntryDirection direction,
+        EntryDirection direction,
         decimal amount,
         decimal balanceAfter)
     {

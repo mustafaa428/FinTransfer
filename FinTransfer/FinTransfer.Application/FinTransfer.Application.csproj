@@ -10,6 +10,13 @@
     <PackageReference Include="Dapper" Version="2.1.100" />
     <PackageReference Include="MediatR" Version="12.5.0" />
     <PackageReference Include="MediatR.Extensions.Microsoft.DependencyInjection" Version="11.0.0" />
+    <PackageReference Include="Microsoft.Extensions.Logging" Version="10.0.15" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\FinTransfer.Core\FinTransfer.Core.csproj" />
+    <ProjectReference Include="..\FinTransfer.Domain\FinTransfer.Domain.csproj" />
+    <ProjectReference Include="..\FinTransfer.Infrastructure\FinTransfer.Infrastructure.csproj" />
   </ItemGroup>
 
 </Project>
