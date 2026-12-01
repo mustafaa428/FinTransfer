@@ -1,0 +1,194 @@
+name: fintransfer
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: fintransfer-postgres
+    profiles: ["infra", "all"]
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+    ports:
+      - "${POSTGRES_PORT}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    networks:
+      - fintransfer-net
+
+  rabbitmq:
+    image: rabbitmq:3-management-alpine
+    container_name: fintransfer-rabbitmq
+    profiles: ["infra", "all"]
+    environment:
+      RABBITMQ_DEFAULT_USER: ${RABBITMQ_USER}
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_PASS}
+    ports:
+      - "${RABBITMQ_PORT}:5672"
+      - "${RABBITMQ_MGMT_PORT}:15672"
+    volumes:
+      - rabbitmq_data:/var/lib/rabbitmq
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    networks:
+      - fintransfer-net
+
+  mailhog:
+    image: mailhog/mailhog:latest
+    container_name: fintransfer-mailhog
+    profiles: ["infra", "all"]
+    ports:
+      - "${SMTP_PORT}:1025"
+      - "${MAILHOG_UI_PORT}:8025"
+    networks:
+      - fintransfer-net
+
+  migration:
+    build:
+      context: .
+      dockerfile: src/FinTransfer.Migration/Dockerfile
+    container_name: fintransfer-migration
+    profiles: ["migration", "all"]
+    environment:
+      DOTNET_ENVIRONMENT: Production
+      ConnectionStrings__DefaultConnection: Host=postgres;Port=5432;Database=${POSTGRES_DB};Username=${POSTGRES_USER};Password=${POSTGRES_PASSWORD}
+      ConnectionStrings__HangfireConnection: Host=postgres;Port=5432;Database=${HANGFIRE_DB};Username=${POSTGRES_USER};Password=${POSTGRES_PASSWORD}
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: "no"
+    networks:
+      - fintransfer-net
+
+  webapi:
+    build:
+      context: .
+      dockerfile: src/FinTransfer.WebAPI/Dockerfile
+    container_name: fintransfer-webapi
+    profiles: ["app", "all"]
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ASPNETCORE_URLS: http://+:8080
+      ConnectionStrings__DefaultConnection: Host=postgres;Port=5432;Database=${POSTGRES_DB};Username=${POSTGRES_USER};Password=${POSTGRES_PASSWORD}
+      ConnectionStrings__HangfireConnection: Host=postgres;Port=5432;Database=${HANGFIRE_DB};Username=${POSTGRES_USER};Password=${POSTGRES_PASSWORD}
+      RabbitMQ__Host: rabbitmq
+      RabbitMQ__Username: ${RABBITMQ_USER}
+      RabbitMQ__Password: ${RABBITMQ_PASS}
+    ports:
+      - "${WEBAPI_PORT}:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+    restart: unless-stopped
+    networks:
+      - fintransfer-net
+
+  hangfire:
+    build:
+      context: .
+      dockerfile: src/FinTransfer.Hangfire/Dockerfile
+    container_name: fintransfer-hangfire
+    profiles: ["app", "all"]
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ASPNETCORE_URLS: http://+:8081
+      ConnectionStrings__DefaultConnection: Host=postgres;Port=5432;Database=${POSTGRES_DB};Username=${POSTGRES_USER};Password=${POSTGRES_PASSWORD}
+      ConnectionStrings__HangfireConnection: Host=postgres;Port=5432;Database=${HANGFIRE_DB};Username=${POSTGRES_USER};Password=${POSTGRES_PASSWORD}
+      RabbitMQ__Host: rabbitmq
+      RabbitMQ__Username: ${RABBITMQ_USER}
+      RabbitMQ__Password: ${RABBITMQ_PASS}
+    ports:
+      - "${HANGFIRE_PORT}:8081"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+    restart: unless-stopped
+    networks:
+      - fintransfer-net
+
+  consumer:
+    build:
+      context: .
+      dockerfile: src/FinTransfer.Consumer/Dockerfile
+    container_name: fintransfer-consumer
+    profiles: ["app", "all"]
+    environment:
+      DOTNET_ENVIRONMENT: Production
+      ConnectionStrings__DefaultConnection: Host=postgres;Port=5432;Database=${POSTGRES_DB};Username=${POSTGRES_USER};Password=${POSTGRES_PASSWORD}
+      RabbitMQ__Host: rabbitmq
+      RabbitMQ__Username: ${RABBITMQ_USER}
+      RabbitMQ__Password: ${RABBITMQ_PASS}
+      Smtp__Host: ${SMTP_HOST}
+      Smtp__Port: ${SMTP_PORT}
+      Smtp__FromEmail: ${SMTP_FROM_EMAIL}
+      Smtp__FromName: ${SMTP_FROM_NAME}
+    depends_on:
+      postgres:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+      mailhog:
+        condition: service_started
+    restart: unless-stopped
+    networks:
+      - fintransfer-net
+
+  loki:
+    image: grafana/loki:3.1.0
+    container_name: fintransfer-loki
+    profiles: ["monitoring"]
+    ports:
+      - "3100:3100"
+    command: -config.file=/etc/loki/local-config.yaml
+    networks:
+      - fintransfer-net
+
+  promtail:
+    image: grafana/promtail:3.1.0
+    container_name: fintransfer-promtail
+    profiles: ["monitoring"]
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+      - ./monitoring/promtail-config.yml:/etc/promtail/config.yml:ro
+    command: -config.file=/etc/promtail/config.yml
+    depends_on:
+      - loki
+    networks:
+      - fintransfer-net
+
+  grafana:
+    image: grafana/grafana:11.2.0
+    container_name: fintransfer-grafana
+    profiles: ["monitoring"]
+    environment:
+      GF_SECURITY_ADMIN_USER: ${GRAFANA_ADMIN_USER}
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD}
+    ports:
+      - "${GRAFANA_PORT}:3000"
+    volumes:
+      - grafana_data:/var/lib/grafana
+    depends_on:
+      - loki
+    networks:
+      - fintransfer-net
+
+volumes:
+  postgres_data:
+  rabbitmq_data:
+  grafana_data:
+
+networks:
+  fintransfer-net:
+    driver: bridge

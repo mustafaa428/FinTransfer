@@ -1,0 +1,16 @@
+<Solution>
+  <Folder Name="/Solution Items/">
+    <File Path=".env" />
+    <File Path="deploy.sh" />
+    <File Path="docker-compose.yml" />
+  </Folder>
+  <Project Path="FinTransfer.Application/FinTransfer.Application.csproj" />
+  <Project Path="FinTransfer.Consumer/FinTransfer.Consumer.csproj" />
+  <Project Path="FinTransfer.Core/FinTransfer.Core.csproj" />
+  <Project Path="FinTransfer.Domain/FinTransfer.Domain.csproj" />
+  <Project Path="FinTransfer.Hangfire/FinTransfer.Hangfire.csproj" />
+  <Project Path="FinTransfer.Infrastructure/FinTransfer.Infrastructure.csproj" />
+  <Project Path="FinTransfer.Migration/FinTransfer.Migration.csproj" />
+  <Project Path="FinTransfer.Test/FinTransfer.Test.csproj" />
+  <Project Path="FinTransfer.WebAPI/FinTransfer.WebAPI.csproj" />
+</Solution>
