@@ -1,12 +1,11 @@
 FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
 WORKDIR /src
 
-COPY ["FinTransfer.sln", "./"]
-COPY ["FinTransfer.Core/FinTransfer.Core.csproj", "FinTransfer.Core/"]
-COPY ["FinTransfer.Domain/FinTransfer.Domain.csproj", "FinTransfer.Domain/"]
-COPY ["FinTransfer.Application/FinTransfer.Application.csproj", "FinTransfer.Application/"]
-COPY ["FinTransfer.Infrastructure/FinTransfer.Infrastructure.csproj", "FinTransfer.Infrastructure/"]
 COPY ["FinTransfer.Hangfire/FinTransfer.Hangfire.csproj", "FinTransfer.Hangfire/"]
+COPY ["FinTransfer.Infrastructure/FinTransfer.Infrastructure.csproj", "FinTransfer.Infrastructure/"]
+COPY ["FinTransfer.Application/FinTransfer.Application.csproj", "FinTransfer.Application/"]
+COPY ["FinTransfer.Domain/FinTransfer.Domain.csproj", "FinTransfer.Domain/"]
+COPY ["FinTransfer.Core/FinTransfer.Core.csproj", "FinTransfer.Core/"]
 
 RUN dotnet restore "FinTransfer.Hangfire/FinTransfer.Hangfire.csproj"
 
@@ -16,6 +15,7 @@ RUN dotnet publish "FinTransfer.Hangfire.csproj" -c Release -o /app/publish /p:U
 
 FROM mcr.microsoft.com/dotnet/aspnet:10.0 AS final
 WORKDIR /app
-EXPOSE 8081
+EXPOSE 8080
 COPY --from=build /app/publish .
+
 ENTRYPOINT ["dotnet", "FinTransfer.Hangfire.dll"]

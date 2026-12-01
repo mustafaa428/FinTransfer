@@ -1,0 +1,32 @@
+﻿namespace FinTransfer.Core.Results
+{
+    public enum ErrorCode
+    {
+        InvalidInput,
+        Validation,
+        BadRequest,
+        Unauthorized,
+        Forbidden,
+        NotFound,
+        Conflict,
+        AlreadyExists,
+        Inactive,
+        Deleted,
+        InternalError,
+        ExternalServiceError,
+        ServiceUnavailable,
+        Timeout,
+        RateLimitExceeded,
+        DatabaseError,
+        CacheError,
+        FileUploadError,
+        FileNotFound,
+        TokenExpired,
+        InvalidToken,
+        RefreshTokenExpired,
+        EmailNotVerified,
+        PhoneNotVerified,
+        OperationFailed,
+        OperationCancelled
+    }
+}
