@@ -80,4 +80,4 @@ Para transferi tamamlandığında kullanıcıya bilgilendirme dekontu gönderilm
 
 * **Merkezi Loglama:** Tüm servisler **Serilog** ile yapısal JSON log üretir. **Promtail**, Docker konteynerlerinden bu logları toplayıp **Loki**'ye aktarır; **Grafana** (`3000` portu) üzerinden tüm sistem tek ekrandan izlenebilir.
 
-* **İzole Test Ortamı:** `FinTransfer.Test` projesi mock veritabanı yerine doğrudan gerçek PostgreSQL 16 ve Redis üzerinde çalışır. `deploy-test.sh` betiği ile RAM (`tmpfs`) üzerinde çalışan geçici bir veritabanı ve izole Redis ayağa kaldırılarak tüm testler canlı veriye dokunmadan koşulur.
+* **İzole Test Ortamı:** `FinTransfer.Test` projesi mock veritabanı yerine doğrudan gerçek PostgreSQL 16 ve Redis üzerinde çalışır. `deploy-test.sh` betiği ile RAM (`tmpfs`) üzerinde çalışan geçici bir veritabanı ve izole Redis ayağa kaldırılarak tüm testler canlı veriye dokunmadan çalıştırılır.
