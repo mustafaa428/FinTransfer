@@ -1,6 +1,7 @@
 ﻿using System.Data;
 using Dapper;
 using FinTransfer.Application.Services.Abstract;
+using FinTransfer.Domain.Enums;
 using Hangfire;
 
 namespace FinTransfer.Hangfire.Jobs;
@@ -12,7 +13,7 @@ public sealed class DailySummaryReportJob(
 {
     private sealed record SummaryRow(
         string Currency,
-        int TotalCount,
+        long TotalCount,
         decimal TotalDeposit,
         decimal TotalWithdrawal,
         decimal TotalTransfer);
@@ -20,24 +21,32 @@ public sealed class DailySummaryReportJob(
     [AutomaticRetry(Attempts = 3)]
     public async Task ExecuteAsync(CancellationToken cancellationToken = default)
     {
-        var sinceUtc = DateTime.UtcNow.AddDays(-1);
+        var nowUtc = DateTime.UtcNow;
+        var sinceUtc = nowUtc.AddDays(-1);
 
-        // Type: 1 = Deposit, 2 = Withdrawal, 3 = Transfer
         const string sql = """
             SELECT
                 "Currency",
                 COUNT(*) AS "TotalCount",
-                COALESCE(SUM(CASE WHEN "Type" = 1 THEN "Amount" ELSE 0 END), 0) AS "TotalDeposit",
-                COALESCE(SUM(CASE WHEN "Type" = 2 THEN "Amount" ELSE 0 END), 0) AS "TotalWithdrawal",
-                COALESCE(SUM(CASE WHEN "Type" = 3 THEN "Amount" ELSE 0 END), 0) AS "TotalTransfer"
+                COALESCE(SUM(CASE WHEN "Type" = @DepositType THEN "Amount" ELSE 0 END), 0) AS "TotalDeposit",
+                COALESCE(SUM(CASE WHEN "Type" = @WithdrawalType THEN "Amount" ELSE 0 END), 0) AS "TotalWithdrawal",
+                COALESCE(SUM(CASE WHEN "Type" = @TransferType THEN "Amount" ELSE 0 END), 0) AS "TotalTransfer"
             FROM "Transactions"
             WHERE "CreatedAt" >= @SinceUtc
+              AND "Status" = @CompletedStatus
             GROUP BY "Currency"
             ORDER BY "Currency";
             """;
 
         var rows = (await connection.QueryAsync<SummaryRow>(
-            new CommandDefinition(sql, new { SinceUtc = sinceUtc }, cancellationToken: cancellationToken)))
+            new CommandDefinition(sql, new
+            {
+                SinceUtc = sinceUtc,
+                DepositType = nameof(TransactionType.Deposit),
+                WithdrawalType = nameof(TransactionType.Withdrawal),
+                TransferType = nameof(TransactionType.Transfer),
+                CompletedStatus = nameof(TransactionStatus.Completed)
+            }, cancellationToken: cancellationToken)))
             .ToList();
 
         var tableRows = rows.Count == 0
@@ -55,7 +64,7 @@ public sealed class DailySummaryReportJob(
         var html = $"""
             <div style="font-family: Arial, sans-serif; max-width: 640px; margin: 0 auto; border: 1px solid #e5e7eb; border-radius: 8px; padding: 24px;">
                 <h2 style="margin-top:0;color:#111827;">FinTransfer Günlük İşlem Özeti</h2>
-                <p style="color:#4b5563;">Rapor Aralığı: <strong>{sinceUtc:dd.MM.yyyy HH:mm} - {DateTime.UtcNow:dd.MM.yyyy HH:mm} (UTC)</strong></p>
+                <p style="color:#4b5563;">Rapor Aralığı: <strong>{sinceUtc:dd.MM.yyyy HH:mm} - {nowUtc:dd.MM.yyyy HH:mm} (UTC)</strong></p>
                 <table style="width:100%;border-collapse:collapse;margin-top:16px;font-size:14px;">
                     <thead>
                         <tr style="background-color:#f3f4f6;text-align:left;">
@@ -74,10 +83,10 @@ public sealed class DailySummaryReportJob(
         await emailSender.SendHtmlAsync(
             toEmail: "admin@fintransfer.local",
             toName: "FinTransfer Sistem Yöneticisi",
-            subject: $"[FinTransfer] Günlük Finansal Özet Raporu ({DateTime.UtcNow:dd.MM.yyyy})",
+            subject: $"[FinTransfer] Günlük Finansal Özet Raporu ({nowUtc:dd.MM.yyyy})",
             htmlBody: html,
             cancellationToken: cancellationToken);
 
-        logger.LogInformation("Günlük özet raporu MailHog üzerinden gönderildi.");
+        logger.LogInformation("Günlük özet raporu gönderildi.");
     }
 }

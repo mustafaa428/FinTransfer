@@ -1,4 +1,10 @@
+FROM mcr.microsoft.com/dotnet/aspnet:10.0 AS base
+USER $APP_UID
+WORKDIR /app
+EXPOSE 8080
+
 FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
+ARG BUILD_CONFIGURATION=Release
 WORKDIR /src
 
 COPY ["FinTransfer.WebAPI/FinTransfer.WebAPI.csproj", "FinTransfer.WebAPI/"]
@@ -11,11 +17,13 @@ RUN dotnet restore "FinTransfer.WebAPI/FinTransfer.WebAPI.csproj"
 
 COPY . .
 WORKDIR "/src/FinTransfer.WebAPI"
-RUN dotnet publish "FinTransfer.WebAPI.csproj" -c Release -o /app/publish /p:UseAppHost=false
+RUN dotnet build "FinTransfer.WebAPI.csproj" -c $BUILD_CONFIGURATION -o /app/build
 
-FROM mcr.microsoft.com/dotnet/aspnet:10.0 AS final
+FROM build AS publish
+ARG BUILD_CONFIGURATION=Release
+RUN dotnet publish "FinTransfer.WebAPI.csproj" -c $BUILD_CONFIGURATION -o /app/publish /p:UseAppHost=false
+
+FROM base AS final
 WORKDIR /app
-EXPOSE 8080
-COPY --from=build /app/publish .
-
+COPY --from=publish /app/publish .
 ENTRYPOINT ["dotnet", "FinTransfer.WebAPI.dll"]

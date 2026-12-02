@@ -31,7 +31,7 @@ public class AccountConfiguration : IEntityTypeConfiguration<Account>
 
         builder.Property(x => x.Balance)
             .IsRequired()
-            .HasPrecision(18, 4);
+            .HasPrecision(18, 2);
 
         builder.Property(x => x.Status)
             .IsRequired()

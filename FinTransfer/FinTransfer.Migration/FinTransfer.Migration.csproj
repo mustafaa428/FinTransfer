@@ -8,14 +8,15 @@
 	</PropertyGroup>
 
 	<ItemGroup>
-		<PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.10">
+		<PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.4">
 			<PrivateAssets>all</PrivateAssets>
 			<IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
 		</PackageReference>
-		<PackageReference Include="Microsoft.Extensions.Hosting" Version="10.0.10" />
+		<PackageReference Include="Microsoft.Extensions.Hosting" Version="10.0.4" />
 	</ItemGroup>
 
 	<ItemGroup>
+		<ProjectReference Include="..\FinTransfer.Application\FinTransfer.Application.csproj" />
 		<ProjectReference Include="..\FinTransfer.Domain\FinTransfer.Domain.csproj" />
 		<ProjectReference Include="..\FinTransfer.Infrastructure\FinTransfer.Infrastructure.csproj" />
 	</ItemGroup>

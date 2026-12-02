@@ -1,22 +1,23 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk.Worker">
 
-  <PropertyGroup>
-    <TargetFramework>net10.0</TargetFramework>
-    <Nullable>enable</Nullable>
-    <ImplicitUsings>enable</ImplicitUsings>
-    <UserSecretsId>dotnet-FinTransfer.Consumer-3db2dd6c-3494-4107-bd64-6d7dcc5e2f43</UserSecretsId>
-  </PropertyGroup>
+	<PropertyGroup>
+		<TargetFramework>net10.0</TargetFramework>
+		<Nullable>enable</Nullable>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<DockerfileRunArguments>--network fintransfer_fintransfer-net --env-file "$(SolutionDir).env"</DockerfileRunArguments>
+	</PropertyGroup>
 
-  <ItemGroup>
-    <PackageReference Include="Dapper" Version="2.1.100" />
-    <PackageReference Include="MassTransit" Version="9.3.0" />
-    <PackageReference Include="MassTransit.RabbitMQ" Version="9.3.0" />
-    <PackageReference Include="Microsoft.Extensions.Hosting" Version="10.0.12" />
-  </ItemGroup>
+	<ItemGroup>
+		<PackageReference Include="MassTransit" Version="8.4.0" />
+		<PackageReference Include="MassTransit.RabbitMQ" Version="8.4.0" />
+		<PackageReference Include="Microsoft.Extensions.Hosting" Version="10.0.12" />
+		<PackageReference Include="Microsoft.VisualStudio.Azure.Containers.Tools.Targets" Version="1.22.1-Preview.1" />
+	</ItemGroup>
 
-  <ItemGroup>
-    <ProjectReference Include="..\FinTransfer.Application\FinTransfer.Application.csproj" />
-    <ProjectReference Include="..\FinTransfer.Domain\FinTransfer.Domain.csproj" />
-    <ProjectReference Include="..\FinTransfer.Infrastructure\FinTransfer.Infrastructure.csproj" />
-  </ItemGroup>
+	<ItemGroup>
+		<ProjectReference Include="..\FinTransfer.Application\FinTransfer.Application.csproj" />
+		<ProjectReference Include="..\FinTransfer.Domain\FinTransfer.Domain.csproj" />
+		<ProjectReference Include="..\FinTransfer.Infrastructure\FinTransfer.Infrastructure.csproj" />
+	</ItemGroup>
+
 </Project>

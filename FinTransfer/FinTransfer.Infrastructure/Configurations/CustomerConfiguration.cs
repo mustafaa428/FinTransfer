@@ -1,4 +1,5 @@
 ﻿using FinTransfer.Domain.Entities;
+using FinTransfer.Domain.Enums;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
@@ -24,6 +25,14 @@ public class CustomerConfiguration : IEntityTypeConfiguration<Customer>
         builder.Property(x => x.IdentityNumber)
             .IsRequired()
             .HasMaxLength(20);
+
+        builder.Property(x => x.PasswordHash)
+            .IsRequired()
+            .HasMaxLength(256);
+
+        builder.Property(x => x.Role)
+            .IsRequired()
+            .HasDefaultValue(UserRole.Customer);
 
         builder.Property(x => x.CreatedAt)
             .IsRequired();

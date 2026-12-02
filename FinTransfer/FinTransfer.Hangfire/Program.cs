@@ -2,20 +2,24 @@ using System.Data;
 using FinTransfer.Application.Services.Abstract;
 using FinTransfer.Application.Services.Concrate;
 using FinTransfer.Hangfire.Jobs;
+using FinTransfer.Infrastructure.Logging;
 using Hangfire;
 using Hangfire.Dashboard;
 using Hangfire.PostgreSql;
 using Npgsql;
+using Serilog;
 
 var builder = WebApplication.CreateBuilder(args);
 
-#region Configuration
+#region Configuration & Logging
 builder.Configuration.Sources.Clear();
 builder.Configuration
     .SetBasePath(AppContext.BaseDirectory)
     .AddJsonFile("appsettings.json", optional: false, reloadOnChange: false)
     .AddJsonFile($"appsettings.{builder.Environment.EnvironmentName}.json", optional: true, reloadOnChange: false)
     .AddEnvironmentVariables();
+
+builder.AddFinTransferSerilog("hangfire");
 
 var defaultConnection = builder.Configuration.GetConnectionString("DefaultConnection")
     ?? throw new InvalidOperationException("DefaultConnection bağlantı dizesi bulunamadı!");
@@ -24,7 +28,9 @@ var hangfireConnection = builder.Configuration.GetConnectionString("HangfireConn
     ?? throw new InvalidOperationException("HangfireConnection bağlantı dizesi bulunamadı!");
 #endregion
 
-#region Persistence, Services & Jobs
+#region Persistence, Services, HealthChecks & Jobs
+builder.Services.AddHealthChecks();
+
 builder.Services.AddScoped<IDbConnection>(_ => new NpgsqlConnection(defaultConnection));
 builder.Services.AddScoped<IEmailSender, EmailSender>();
 
@@ -42,31 +48,48 @@ builder.Services.AddHangfire(config => config
 builder.Services.AddHangfireServer();
 #endregion
 
-var app = builder.Build();
-
-#region Dashboard & Recurring Jobs
-app.UseHangfireDashboard("/hangfire", new DashboardOptions
+try
 {
-    Authorization = [new AllowAllDashboardAuthorizationFilter()]
-});
+    var app = builder.Build();
 
-using (var scope = app.Services.CreateScope())
-{
-    var recurringJobManager = scope.ServiceProvider.GetRequiredService<IRecurringJobManager>();
+    #region Dashboard, HealthCheck & Recurring Jobs
+    app.MapHealthChecks("/health");
+    app.MapGet("/", () => Results.Redirect("/hangfire"));
 
-    recurringJobManager.AddOrUpdate<BalanceReconciliationJob>(
-        recurringJobId: "balance-reconciliation",
-        methodCall: job => job.ExecuteAsync(CancellationToken.None),
-        cronExpression: "*/15 * * * *");
+    app.UseHangfireDashboard("/hangfire", new DashboardOptions
+    {
+        Authorization = [new AllowAllDashboardAuthorizationFilter()]
+    });
 
-    recurringJobManager.AddOrUpdate<DailySummaryReportJob>(
-        recurringJobId: "daily-summary-report",
-        methodCall: job => job.ExecuteAsync(CancellationToken.None),
-        cronExpression: "55 23 * * *");
+    using (var scope = app.Services.CreateScope())
+    {
+        var recurringJobManager = scope.ServiceProvider.GetRequiredService<IRecurringJobManager>();
+
+        recurringJobManager.AddOrUpdate<BalanceReconciliationJob>(
+            recurringJobId: "balance-reconciliation",
+            methodCall: job => job.ExecuteAsync(CancellationToken.None),
+            cronExpression: "*/15 * * * *",
+            options: new RecurringJobOptions { TimeZone = TimeZoneInfo.Utc });
+
+        recurringJobManager.AddOrUpdate<DailySummaryReportJob>(
+            recurringJobId: "daily-summary-report",
+            methodCall: job => job.ExecuteAsync(CancellationToken.None),
+            cronExpression: "55 23 * * *",
+            options: new RecurringJobOptions { TimeZone = TimeZoneInfo.Utc });
+    }
+    #endregion
+
+    app.Run();
 }
-#endregion
-
-app.Run();
+catch (Exception ex)
+{
+    Log.Fatal(ex, "FinTransfer.Hangfire başlatılırken kritik hata oluştu!");
+    Environment.ExitCode = 1;
+}
+finally
+{
+    await Log.CloseAndFlushAsync();
+}
 
 file sealed class AllowAllDashboardAuthorizationFilter : IDashboardAuthorizationFilter
 {

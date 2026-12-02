@@ -3,6 +3,7 @@
 public sealed record AccountDto(
     Guid Id,
     Guid CustomerId,
+    string AccountName,
     string CustomerFullName,
     string AccountNumber,
     decimal Balance,

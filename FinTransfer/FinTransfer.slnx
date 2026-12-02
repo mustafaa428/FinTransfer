@@ -1,6 +1,12 @@
 <Solution>
+  <Folder Name="/observability/">
+    <File Path="grafana-datasources.yml" />
+    <File Path="loki-config.yml" />
+    <File Path="promtail-config.yml" />
+  </Folder>
   <Folder Name="/Solution Items/">
     <File Path=".env" />
+    <File Path="deploy-test.sh" />
     <File Path="deploy.sh" />
     <File Path="docker-compose.yml" />
   </Folder>

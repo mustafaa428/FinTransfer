@@ -2,6 +2,7 @@
 using System.Data.Common;
 using Dapper;
 using FinTransfer.Application.Errors;
+using FinTransfer.Application.Services.Abstract;
 using FinTransfer.Core.Results;
 using FinTransfer.Domain.Dtos.Deposit;
 using FinTransfer.Domain.Dtos.Transactions;
@@ -11,6 +12,7 @@ using FinTransfer.Infrastructure.Context;
 using MassTransit;
 using MediatR;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Logging;
 
 namespace FinTransfer.Application.Features.Commands.Withdraw;
 
@@ -22,13 +24,38 @@ public sealed record WithdrawCommand(
 public sealed class WithdrawCommandHandler(
     IDbConnection connection,
     AppDbContext dbContext,
-    IPublishEndpoint publishEndpoint)
+    IPublishEndpoint publishEndpoint,
+    ICurrentUserService currentUser,
+    ILogger<WithdrawCommandHandler> logger)
     : IRequestHandler<WithdrawCommand, Result<TransactionResultDto>>
 {
     public async Task<Result<TransactionResultDto>> Handle(
         WithdrawCommand request,
         CancellationToken cancellationToken)
     {
+        if (!currentUser.IsAuthenticated || currentUser.UserId is null)
+            return AppErrors.UnauthorizedAccountAccess();
+
+        if (request.Amount <= 0)
+        {
+            logger.LogWarning(
+                "Withdrawal rejected due to non-positive amount. AccountId: {AccountId}, Amount: {Amount}, RequestingUserId: {RequestingUserId}",
+                request.AccountId,
+                request.Amount,
+                currentUser.UserId.Value);
+
+            return new Error("Transaction.InvalidAmount", "İşlem tutarı sıfırdan büyük olmalıdır.", 400);
+        }
+
+        var requestingUserId = currentUser.UserId.Value;
+        var isAdmin = currentUser.IsAdmin;
+
+        logger.LogInformation(
+            "Withdrawal transaction started. AccountId: {AccountId}, Amount: {Amount}, RequestingUserId: {RequestingUserId}",
+            request.AccountId,
+            request.Amount,
+            requestingUserId);
+
         if (connection.State != ConnectionState.Open)
             await ((DbConnection)connection).OpenAsync(cancellationToken);
 
@@ -51,22 +78,59 @@ public sealed class WithdrawCommandHandler(
             FOR UPDATE OF a;
             """;
 
-        var account = await connection.QueryFirstOrDefaultAsync<AccountLockRow>(
+        var account = await connection.QueryFirstOrDefaultAsync<AccountLockDto>(
             new CommandDefinition(lockAccountSql, new { request.AccountId }, transaction: tx, cancellationToken: cancellationToken));
 
         if (account is null)
+        {
+            logger.LogWarning(
+                "Withdrawal rejected because account was not found. AccountId: {AccountId}, Amount: {Amount}",
+                request.AccountId,
+                request.Amount);
+
             return AppErrors.AccountNotFound(request.AccountId);
+        }
+
+        if (!isAdmin && account.CustomerId != requestingUserId)
+        {
+            logger.LogWarning(
+                "Unauthorized withdrawal attempt. AccountId: {AccountId}, OwnerId: {OwnerId}, RequestingUserId: {RequestingUserId}",
+                account.Id,
+                account.CustomerId,
+                requestingUserId);
+
+            return AppErrors.UnauthorizedAccountAccess();
+        }
 
         if (account.Status != AccountStatus.Active)
+        {
+            logger.LogWarning(
+                "Withdrawal rejected because account is inactive. AccountId: {AccountId}, AccountNumber: {AccountNumber}, Status: {Status}, Amount: {Amount}",
+                account.Id,
+                account.AccountNumber,
+                account.Status,
+                request.Amount);
+
             return AppErrors.AccountInactive(account.AccountNumber);
+        }
 
         if (account.Balance < request.Amount)
+        {
+            logger.LogWarning(
+                "Withdrawal rejected due to insufficient balance. AccountId: {AccountId}, AccountNumber: {AccountNumber}, AvailableBalance: {AvailableBalance}, RequestedAmount: {RequestedAmount}, Currency: {Currency}",
+                account.Id,
+                account.AccountNumber,
+                account.Balance,
+                request.Amount,
+                account.Currency);
+
             return AppErrors.InsufficientBalance(account.Balance, request.Amount, account.Currency);
+        }
 
         var balanceAfter = account.Balance - request.Amount;
         var now = DateTime.UtcNow;
         var transactionId = Guid.CreateVersion7();
-        var referenceNumber = $"WDR-{now:yyyyMMdd}-{transactionId.ToString("N")[..8].ToUpperInvariant()}";
+        var referenceNumber = $"WDR-{now:yyyyMMdd}-{transactionId.ToString("N")[^12..].ToUpperInvariant()}";
 
         const string updateAccountSql = """
             UPDATE "Accounts"
@@ -137,7 +201,17 @@ public sealed class WithdrawCommandHandler(
         await dbContext.SaveChangesAsync(cancellationToken);
         await tx.CommitAsync(cancellationToken);
 
-        return new TransactionResultDto(
+        logger.LogInformation(
+            "Withdrawal transaction completed successfully. TransactionId: {TransactionId}, ReferenceNumber: {ReferenceNumber}, AccountId: {AccountId}, AccountNumber: {AccountNumber}, Amount: {Amount}, Currency: {Currency}, BalanceAfter: {BalanceAfter}",
+            transactionId,
+            referenceNumber,
+            account.Id,
+            account.AccountNumber,
+            request.Amount,
+            account.Currency,
+            balanceAfter);
+
+        return Result.Success(new TransactionResultDto(
             TransactionId: transactionId,
             ReferenceNumber: referenceNumber,
             Type: nameof(TransactionType.Withdrawal),
@@ -146,6 +220,6 @@ public sealed class WithdrawCommandHandler(
             Currency: account.Currency,
             SourceBalanceAfter: balanceAfter,
             TargetBalanceAfter: null,
-            CreatedAtUtc: now);
+            CreatedAtUtc: now));
     }
 }

@@ -1,6 +1,6 @@
 [
   {
-    "Name": "New Profile",
+    "Name": "local",
     "Projects": [
       {
         "Path": "FinTransfer.Consumer\\FinTransfer.Consumer.csproj",
@@ -13,6 +13,26 @@
       {
         "Path": "FinTransfer.WebAPI\\FinTransfer.WebAPI.csproj",
         "Action": "Start"
+      }
+    ]
+  },
+  {
+    "Name": "docker",
+    "Projects": [
+      {
+        "Path": "FinTransfer.Consumer\\FinTransfer.Consumer.csproj",
+        "Action": "Start",
+        "DebugTarget": "Container (Dockerfile)"
+      },
+      {
+        "Path": "FinTransfer.Hangfire\\FinTransfer.Hangfire.csproj",
+        "Action": "Start",
+        "DebugTarget": "Container (Dockerfile)"
+      },
+      {
+        "Path": "FinTransfer.WebAPI\\FinTransfer.WebAPI.csproj",
+        "Action": "Start",
+        "DebugTarget": "Container (Dockerfile)"
       }
     ]
   }

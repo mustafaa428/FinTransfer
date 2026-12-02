@@ -2,6 +2,7 @@
 using System.Data.Common;
 using Dapper;
 using FinTransfer.Application.Errors;
+using FinTransfer.Application.Services.Abstract;
 using FinTransfer.Core.Results;
 using FinTransfer.Domain.Dtos.Deposit;
 using FinTransfer.Domain.Dtos.Transactions;
@@ -11,6 +12,7 @@ using FinTransfer.Infrastructure.Context;
 using MassTransit;
 using MediatR;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Logging;
 
 namespace FinTransfer.Application.Features.Commands.Deposit;
 
@@ -22,13 +24,30 @@ public sealed record DepositCommand(
 public sealed class DepositCommandHandler(
     IDbConnection connection,
     AppDbContext dbContext,
-    IPublishEndpoint publishEndpoint)
+    IPublishEndpoint publishEndpoint,
+    ICurrentUserService currentUser,
+    ILogger<DepositCommandHandler> logger)
     : IRequestHandler<DepositCommand, Result<TransactionResultDto>>
 {
     public async Task<Result<TransactionResultDto>> Handle(
         DepositCommand request,
         CancellationToken cancellationToken)
     {
+        if (!currentUser.IsAuthenticated || currentUser.UserId is null)
+            return AppErrors.UnauthorizedAccountAccess();
+
+        if (request.Amount <= 0)
+            return AppErrors.InvalidAmount();
+
+        var requestingUserId = currentUser.UserId.Value;
+        var isAdmin = currentUser.IsAdmin;
+
+        logger.LogInformation(
+            "Deposit transaction started. AccountId: {AccountId}, Amount: {Amount}, RequestingUserId: {RequestingUserId}",
+            request.AccountId,
+            request.Amount,
+            requestingUserId);
+
         if (connection.State != ConnectionState.Open)
             await ((DbConnection)connection).OpenAsync(cancellationToken);
 
@@ -51,19 +70,46 @@ public sealed class DepositCommandHandler(
             FOR UPDATE OF a;
             """;
 
-        var account = await connection.QueryFirstOrDefaultAsync<AccountLockRow>(
+        var account = await connection.QueryFirstOrDefaultAsync<AccountLockDto>(
             new CommandDefinition(lockAccountSql, new { request.AccountId }, transaction: tx, cancellationToken: cancellationToken));
 
         if (account is null)
+        {
+            logger.LogWarning(
+                "Deposit rejected because account was not found. AccountId: {AccountId}, Amount: {Amount}",
+                request.AccountId,
+                request.Amount);
+
             return AppErrors.AccountNotFound(request.AccountId);
+        }
+
+        if (!isAdmin && account.CustomerId != requestingUserId)
+        {
+            logger.LogWarning(
+                "Unauthorized deposit attempt. AccountId: {AccountId}, OwnerId: {OwnerId}, RequestingUserId: {RequestingUserId}",
+                account.Id,
+                account.CustomerId,
+                requestingUserId);
+
+            return AppErrors.UnauthorizedAccountAccess();
+        }
 
         if (account.Status != AccountStatus.Active)
+        {
+            logger.LogWarning(
+                "Deposit rejected because account is inactive. AccountId: {AccountId}, AccountNumber: {AccountNumber}, Status: {Status}, Amount: {Amount}",
+                account.Id,
+                account.AccountNumber,
+                account.Status,
+                request.Amount);
+
             return AppErrors.AccountInactive(account.AccountNumber);
+        }
 
         var balanceAfter = account.Balance + request.Amount;
         var now = DateTime.UtcNow;
         var transactionId = Guid.CreateVersion7();
-        var referenceNumber = $"DEP-{now:yyyyMMdd}-{transactionId.ToString("N")[..8].ToUpperInvariant()}";
+        var referenceNumber = $"DEP-{now:yyyyMMdd}-{transactionId.ToString("N")[^12..].ToUpperInvariant()}";
 
         const string updateAccountSql = """
             UPDATE "Accounts"
@@ -134,7 +180,17 @@ public sealed class DepositCommandHandler(
         await dbContext.SaveChangesAsync(cancellationToken);
         await tx.CommitAsync(cancellationToken);
 
-        return new TransactionResultDto(
+        logger.LogInformation(
+            "Deposit transaction completed successfully. TransactionId: {TransactionId}, ReferenceNumber: {ReferenceNumber}, AccountId: {AccountId}, AccountNumber: {AccountNumber}, Amount: {Amount}, Currency: {Currency}, BalanceAfter: {BalanceAfter}",
+            transactionId,
+            referenceNumber,
+            account.Id,
+            account.AccountNumber,
+            request.Amount,
+            account.Currency,
+            balanceAfter);
+
+        return Result.Success(new TransactionResultDto(
             TransactionId: transactionId,
             ReferenceNumber: referenceNumber,
             Type: nameof(TransactionType.Deposit),
@@ -143,6 +199,6 @@ public sealed class DepositCommandHandler(
             Currency: account.Currency,
             SourceBalanceAfter: null,
             TargetBalanceAfter: balanceAfter,
-            CreatedAtUtc: now);
+            CreatedAtUtc: now));
     }
 }

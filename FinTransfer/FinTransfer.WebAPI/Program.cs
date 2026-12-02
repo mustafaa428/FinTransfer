@@ -1,11 +1,19 @@
 using FinTransfer.Application.Common.Behaviors;
-using FinTransfer.Application.Errors;
 using FinTransfer.Application.Features.Commands.Deposit;
+using FinTransfer.Application.Services.Abstract;
+using FinTransfer.Application.Services.Concrate;
 using FinTransfer.Application.Validation;
 using FinTransfer.Infrastructure.Context;
+using FinTransfer.Infrastructure.Logging;
+using FinTransfer.WebAPI.Authentication;
+using FinTransfer.WebAPI.Extensions;
+using FinTransfer.WebAPI.Services.Concrate;
 using MassTransit;
+using Microsoft.AspNetCore.Authentication;
 using Microsoft.EntityFrameworkCore;
 using Npgsql;
+using Serilog;
+using StackExchange.Redis;
 using System.Data;
 using System.Data.Common;
 using System.Text.Json.Serialization;
@@ -19,12 +27,13 @@ builder.Configuration
     .AddJsonFile("appsettings.json", optional: false, reloadOnChange: false)
     .AddJsonFile($"appsettings.{builder.Environment.EnvironmentName}.json", optional: true, reloadOnChange: false)
     .AddEnvironmentVariables();
-
-var connectionString = builder.Configuration.GetConnectionString("DefaultConnection")
-    ?? throw new InvalidOperationException("DefaultConnection bağlantı dizesi bulunamadı!");
 #endregion
 
-#region Controllers & Swagger
+#region Logging (Serilog)
+builder.AddFinTransferSerilog("webapi");
+#endregion
+
+#region Controllers, Swagger & HealthChecks
 builder.Services.AddControllers()
     .AddJsonOptions(options =>
     {
@@ -32,14 +41,58 @@ builder.Services.AddControllers()
     });
 
 builder.Services.AddEndpointsApiExplorer();
-builder.Services.AddSwaggerGen();
+builder.Services.AddSwaggerGen(options =>
+{
+    options.CustomSchemaIds(type => type.FullName?.Replace("+", "."));
+});
+builder.Services.AddHealthChecks();
 #endregion
 
 #region Persistence (EF Core & Dapper)
-builder.Services.AddScoped<IDbConnection>(_ => new NpgsqlConnection(connectionString));
+builder.Services.AddScoped<IDbConnection>(sp =>
+{
+    var configuration = sp.GetRequiredService<IConfiguration>();
+    var connectionString = configuration.GetConnectionString("DefaultConnection")
+        ?? throw new InvalidOperationException("DefaultConnection bağlantı dizesi bulunamadı!");
+
+    return new NpgsqlConnection(connectionString);
+});
 
 builder.Services.AddDbContext<AppDbContext>((sp, options) =>
     options.UseNpgsql((DbConnection)sp.GetRequiredService<IDbConnection>()));
+#endregion
+
+#region Redis & Cache
+var redisConnectionString = builder.Configuration.GetConnectionString("Redis")
+    ?? throw new InvalidOperationException("Redis bağlantı dizesi bulunamadı!");
+
+builder.Services.AddSingleton<IConnectionMultiplexer>(_ =>
+    ConnectionMultiplexer.Connect(redisConnectionString));
+
+builder.Services.AddScoped<IRedisCacheService, RedisCacheService>();
+#endregion
+
+#region Authentication, Authorization & Rate Limiting
+builder.Services
+    .AddAuthentication(options =>
+    {
+        options.DefaultAuthenticateScheme = RedisSessionAuthenticationHandler.SchemeName;
+        options.DefaultChallengeScheme = RedisSessionAuthenticationHandler.SchemeName;
+    })
+    .AddScheme<AuthenticationSchemeOptions, RedisSessionAuthenticationHandler>(
+        RedisSessionAuthenticationHandler.SchemeName,
+        _ => { });
+
+builder.Services.AddAuthorization();
+builder.Services.AddFinTransferRateLimiting();
+#endregion
+
+builder.Services.AddHttpContextAccessor();
+
+#region Service Registration
+builder.Services.AddScoped<IPasswordHasher, PasswordHasher>();
+builder.Services.AddScoped<ICurrentUserService, CurrentUserService>();
+builder.Services.AddScoped<ISessionCookieService, SessionCookieService>();
 #endregion
 
 #region MediatR, Behaviors & Manual Validators
@@ -77,7 +130,8 @@ builder.Services.AddMassTransit(busConfig =>
 
     busConfig.UsingRabbitMq((context, cfg) =>
     {
-        var rabbitSection = builder.Configuration.GetSection("RabbitMQ");
+        var configuration = context.GetRequiredService<IConfiguration>();
+        var rabbitSection = configuration.GetSection("RabbitMQ");
         var host = rabbitSection["Host"] ?? "localhost";
         var virtualHost = rabbitSection["VirtualHost"] ?? "/";
         var username = rabbitSection["Username"] ?? "guest";
@@ -97,6 +151,16 @@ builder.Services.AddMassTransit(busConfig =>
 var app = builder.Build();
 
 #region Middleware Pipeline
+app.UseSerilogRequestLogging(options =>
+{
+    options.GetLevel = (httpContext, _, ex) =>
+        ex is not null || httpContext.Response.StatusCode >= 500
+            ? Serilog.Events.LogEventLevel.Error
+            : httpContext.Request.Path.StartsWithSegments("/health")
+                ? Serilog.Events.LogEventLevel.Verbose
+                : Serilog.Events.LogEventLevel.Information;
+});
+
 app.UseSwagger();
 app.UseSwaggerUI(options =>
 {
@@ -104,8 +168,11 @@ app.UseSwaggerUI(options =>
     options.RoutePrefix = "swagger";
 });
 
+app.UseRateLimiter();
+app.UseAuthentication();
 app.UseAuthorization();
 
+app.MapHealthChecks("/health");
 app.MapControllers();
 #endregion
 
