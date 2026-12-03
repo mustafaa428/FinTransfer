@@ -64,7 +64,7 @@ FinTransfer/
 
 ## Kurulum ve Çalıştırma
 
-Projeyi doğrudan Docker Compose üzerinden ayağa kaldırıyorum. `.env` dosyasındaki varsayılan ayarlarla tüm servisler kendi izole ağında (`fintransfer-net`) çalışıyor.
+Projeyi doğrudan Docker Compose üzerinden ayağa kaldırıyorum. `.env` dosyasındaki varsayılan ayarlarla tüm servisler kendi izole ağında (`fintransfer-net`) çalışıyor. Bu şekilde projeyi ayağa kaldırmak proje henüz sunucuya gitmeden localde olası hataları erken tespit edip çözüme kavuşturmayı sağlıyor.
 
 Sistemi başlatmak için:
 ```bash
