@@ -3,6 +3,98 @@
   "WorkspaceRootPath": "D:\\Github\\FinTransfer\\FinTransfer\\",
   "Documents": [
     {
+      "AbsoluteMoniker": "D:0:0:{811BCB79-971E-23BA-8A18-5BD46F1EE80D}|FinTransfer.Application\\FinTransfer.Application.csproj|d:\\github\\fintransfer\\fintransfer\\fintransfer.application\\features\\queries\\transactions\\gettransactionbyreference\\gettransactionbyreferencequeryhandler.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{811BCB79-971E-23BA-8A18-5BD46F1EE80D}|FinTransfer.Application\\FinTransfer.Application.csproj|solutionrelative:fintransfer.application\\features\\queries\\transactions\\gettransactionbyreference\\gettransactionbyreferencequeryhandler.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{811BCB79-971E-23BA-8A18-5BD46F1EE80D}|FinTransfer.Application\\FinTransfer.Application.csproj|d:\\github\\fintransfer\\fintransfer\\fintransfer.application\\features\\queries\\transactions\\gettransactionbyid\\gettransactionbyidqueryhandler.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{811BCB79-971E-23BA-8A18-5BD46F1EE80D}|FinTransfer.Application\\FinTransfer.Application.csproj|solutionrelative:fintransfer.application\\features\\queries\\transactions\\gettransactionbyid\\gettransactionbyidqueryhandler.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{811BCB79-971E-23BA-8A18-5BD46F1EE80D}|FinTransfer.Application\\FinTransfer.Application.csproj|d:\\github\\fintransfer\\fintransfer\\fintransfer.application\\features\\queries\\transactions\\getaccountledger\\getaccountledgerqueryhandler.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{811BCB79-971E-23BA-8A18-5BD46F1EE80D}|FinTransfer.Application\\FinTransfer.Application.csproj|solutionrelative:fintransfer.application\\features\\queries\\transactions\\getaccountledger\\getaccountledgerqueryhandler.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{811BCB79-971E-23BA-8A18-5BD46F1EE80D}|FinTransfer.Application\\FinTransfer.Application.csproj|d:\\github\\fintransfer\\fintransfer\\fintransfer.application\\features\\queries\\reports\\getsystemoverview\\getsystemoverviewqueryhandler.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{811BCB79-971E-23BA-8A18-5BD46F1EE80D}|FinTransfer.Application\\FinTransfer.Application.csproj|solutionrelative:fintransfer.application\\features\\queries\\reports\\getsystemoverview\\getsystemoverviewqueryhandler.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{811BCB79-971E-23BA-8A18-5BD46F1EE80D}|FinTransfer.Application\\FinTransfer.Application.csproj|d:\\github\\fintransfer\\fintransfer\\fintransfer.application\\features\\queries\\reports\\getperiodictransactionreport\\getperiodictransactionreportqueryhandler.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{811BCB79-971E-23BA-8A18-5BD46F1EE80D}|FinTransfer.Application\\FinTransfer.Application.csproj|solutionrelative:fintransfer.application\\features\\queries\\reports\\getperiodictransactionreport\\getperiodictransactionreportqueryhandler.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{811BCB79-971E-23BA-8A18-5BD46F1EE80D}|FinTransfer.Application\\FinTransfer.Application.csproj|d:\\github\\fintransfer\\fintransfer\\fintransfer.application\\features\\queries\\reports\\getdailysummaryreports\\getdailysummaryreportsqueryhandler.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{811BCB79-971E-23BA-8A18-5BD46F1EE80D}|FinTransfer.Application\\FinTransfer.Application.csproj|solutionrelative:fintransfer.application\\features\\queries\\reports\\getdailysummaryreports\\getdailysummaryreportsqueryhandler.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{811BCB79-971E-23BA-8A18-5BD46F1EE80D}|FinTransfer.Application\\FinTransfer.Application.csproj|d:\\github\\fintransfer\\fintransfer\\fintransfer.application\\features\\queries\\reports\\getaccountfinancialsummary\\getaccountfinancialsummaryqueryhandler.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{811BCB79-971E-23BA-8A18-5BD46F1EE80D}|FinTransfer.Application\\FinTransfer.Application.csproj|solutionrelative:fintransfer.application\\features\\queries\\reports\\getaccountfinancialsummary\\getaccountfinancialsummaryqueryhandler.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{811BCB79-971E-23BA-8A18-5BD46F1EE80D}|FinTransfer.Application\\FinTransfer.Application.csproj|d:\\github\\fintransfer\\fintransfer\\fintransfer.application\\features\\queries\\customers\\getcustomers\\getcustomersqueryhandler.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{811BCB79-971E-23BA-8A18-5BD46F1EE80D}|FinTransfer.Application\\FinTransfer.Application.csproj|solutionrelative:fintransfer.application\\features\\queries\\customers\\getcustomers\\getcustomersqueryhandler.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{811BCB79-971E-23BA-8A18-5BD46F1EE80D}|FinTransfer.Application\\FinTransfer.Application.csproj|d:\\github\\fintransfer\\fintransfer\\fintransfer.application\\features\\queries\\customers\\getcustomerbyid\\getcustomerbyidqueryhandler.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{811BCB79-971E-23BA-8A18-5BD46F1EE80D}|FinTransfer.Application\\FinTransfer.Application.csproj|solutionrelative:fintransfer.application\\features\\queries\\customers\\getcustomerbyid\\getcustomerbyidqueryhandler.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{811BCB79-971E-23BA-8A18-5BD46F1EE80D}|FinTransfer.Application\\FinTransfer.Application.csproj|d:\\github\\fintransfer\\fintransfer\\fintransfer.application\\features\\queries\\accounts\\getcustomeraccounts\\getcustomeraccountsqueryhandler.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{811BCB79-971E-23BA-8A18-5BD46F1EE80D}|FinTransfer.Application\\FinTransfer.Application.csproj|solutionrelative:fintransfer.application\\features\\queries\\accounts\\getcustomeraccounts\\getcustomeraccountsqueryhandler.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{811BCB79-971E-23BA-8A18-5BD46F1EE80D}|FinTransfer.Application\\FinTransfer.Application.csproj|d:\\github\\fintransfer\\fintransfer\\fintransfer.application\\features\\queries\\accounts\\getaccountledger\\getaccountledgerqueryhandler.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{811BCB79-971E-23BA-8A18-5BD46F1EE80D}|FinTransfer.Application\\FinTransfer.Application.csproj|solutionrelative:fintransfer.application\\features\\queries\\accounts\\getaccountledger\\getaccountledgerqueryhandler.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{811BCB79-971E-23BA-8A18-5BD46F1EE80D}|FinTransfer.Application\\FinTransfer.Application.csproj|d:\\github\\fintransfer\\fintransfer\\fintransfer.application\\features\\queries\\accounts\\getaccountbyid\\getaccountbyidqueryhandler.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{811BCB79-971E-23BA-8A18-5BD46F1EE80D}|FinTransfer.Application\\FinTransfer.Application.csproj|solutionrelative:fintransfer.application\\features\\queries\\accounts\\getaccountbyid\\getaccountbyidqueryhandler.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{811BCB79-971E-23BA-8A18-5BD46F1EE80D}|FinTransfer.Application\\FinTransfer.Application.csproj|d:\\github\\fintransfer\\fintransfer\\fintransfer.application\\features\\commands\\withdraw\\withdrawcommandhandler.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{811BCB79-971E-23BA-8A18-5BD46F1EE80D}|FinTransfer.Application\\FinTransfer.Application.csproj|solutionrelative:fintransfer.application\\features\\commands\\withdraw\\withdrawcommandhandler.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{811BCB79-971E-23BA-8A18-5BD46F1EE80D}|FinTransfer.Application\\FinTransfer.Application.csproj|d:\\github\\fintransfer\\fintransfer\\fintransfer.application\\features\\commands\\transfer\\transfercommandhandler.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{811BCB79-971E-23BA-8A18-5BD46F1EE80D}|FinTransfer.Application\\FinTransfer.Application.csproj|solutionrelative:fintransfer.application\\features\\commands\\transfer\\transfercommandhandler.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{811BCB79-971E-23BA-8A18-5BD46F1EE80D}|FinTransfer.Application\\FinTransfer.Application.csproj|d:\\github\\fintransfer\\fintransfer\\fintransfer.application\\features\\commands\\deposit\\depositcommandhandler.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{811BCB79-971E-23BA-8A18-5BD46F1EE80D}|FinTransfer.Application\\FinTransfer.Application.csproj|solutionrelative:fintransfer.application\\features\\commands\\deposit\\depositcommandhandler.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{811BCB79-971E-23BA-8A18-5BD46F1EE80D}|FinTransfer.Application\\FinTransfer.Application.csproj|d:\\github\\fintransfer\\fintransfer\\fintransfer.application\\features\\commands\\customers\\updatecustomer\\updatecustomercommandhandler.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{811BCB79-971E-23BA-8A18-5BD46F1EE80D}|FinTransfer.Application\\FinTransfer.Application.csproj|solutionrelative:fintransfer.application\\features\\commands\\customers\\updatecustomer\\updatecustomercommandhandler.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{811BCB79-971E-23BA-8A18-5BD46F1EE80D}|FinTransfer.Application\\FinTransfer.Application.csproj|d:\\github\\fintransfer\\fintransfer\\fintransfer.application\\features\\commands\\customers\\createcustomer\\createcustomercommandhandler.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{811BCB79-971E-23BA-8A18-5BD46F1EE80D}|FinTransfer.Application\\FinTransfer.Application.csproj|solutionrelative:fintransfer.application\\features\\commands\\customers\\createcustomer\\createcustomercommandhandler.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{811BCB79-971E-23BA-8A18-5BD46F1EE80D}|FinTransfer.Application\\FinTransfer.Application.csproj|d:\\github\\fintransfer\\fintransfer\\fintransfer.application\\features\\commands\\auth\\login\\logincommandhandler.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{811BCB79-971E-23BA-8A18-5BD46F1EE80D}|FinTransfer.Application\\FinTransfer.Application.csproj|solutionrelative:fintransfer.application\\features\\commands\\auth\\login\\logincommandhandler.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{811BCB79-971E-23BA-8A18-5BD46F1EE80D}|FinTransfer.Application\\FinTransfer.Application.csproj|d:\\github\\fintransfer\\fintransfer\\fintransfer.application\\features\\commands\\accounts\\updateaccountstatus\\updateaccountstatuscommandhandler.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{811BCB79-971E-23BA-8A18-5BD46F1EE80D}|FinTransfer.Application\\FinTransfer.Application.csproj|solutionrelative:fintransfer.application\\features\\commands\\accounts\\updateaccountstatus\\updateaccountstatuscommandhandler.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{811BCB79-971E-23BA-8A18-5BD46F1EE80D}|FinTransfer.Application\\FinTransfer.Application.csproj|d:\\github\\fintransfer\\fintransfer\\fintransfer.application\\common\\behaviors\\exceptionbehavior.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{811BCB79-971E-23BA-8A18-5BD46F1EE80D}|FinTransfer.Application\\FinTransfer.Application.csproj|solutionrelative:fintransfer.application\\common\\behaviors\\exceptionbehavior.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{811BCB79-971E-23BA-8A18-5BD46F1EE80D}|FinTransfer.Application\\FinTransfer.Application.csproj|d:\\github\\fintransfer\\fintransfer\\fintransfer.application\\features\\commands\\accounts\\createaccount\\createaccountcommandhandler.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{811BCB79-971E-23BA-8A18-5BD46F1EE80D}|FinTransfer.Application\\FinTransfer.Application.csproj|solutionrelative:fintransfer.application\\features\\commands\\accounts\\createaccount\\createaccountcommandhandler.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D87C4A71-E9D4-279D-D7FA-708BEEECFD8C}|FinTransfer.Infrastructure\\FinTransfer.Infrastructure.csproj|d:\\github\\fintransfer\\fintransfer\\fintransfer.infrastructure\\extensions\\dbconnectionextensions.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{D87C4A71-E9D4-279D-D7FA-708BEEECFD8C}|FinTransfer.Infrastructure\\FinTransfer.Infrastructure.csproj|solutionrelative:fintransfer.infrastructure\\extensions\\dbconnectionextensions.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{CC784CE9-9FEA-0AF8-34D1-49C2B74BCAAA}|FinTransfer.WebAPI\\FinTransfer.WebAPI.csproj|d:\\github\\fintransfer\\fintransfer\\fintransfer.webapi\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{CC784CE9-9FEA-0AF8-34D1-49C2B74BCAAA}|FinTransfer.WebAPI\\FinTransfer.WebAPI.csproj|solutionrelative:fintransfer.webapi\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{089100B1-113F-4E66-888A-E83F3999EAFD}|Solution Items{089100B1-113F-4E66-888A-E83F3999EAFD}|D:\\Github\\FinTransfer\\FinTransfer\\deploy.sh||{3B902123-F8A7-4915-9F01-361F908088D0}",
       "RelativeMoniker": "D:0:0:{089100B1-113F-4E66-888A-E83F3999EAFD}|Solution Items{089100B1-113F-4E66-888A-E83F3999EAFD}|solutionrelative:deploy.sh||{3B902123-F8A7-4915-9F01-361F908088D0}"
     },
@@ -27,28 +119,8 @@
       "RelativeMoniker": "D:0:0:{CC784CE9-9FEA-0AF8-34D1-49C2B74BCAAA}|FinTransfer.WebAPI\\FinTransfer.WebAPI.csproj|solutionrelative:fintransfer.webapi\\controllers\\accountscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{CC784CE9-9FEA-0AF8-34D1-49C2B74BCAAA}|FinTransfer.WebAPI\\FinTransfer.WebAPI.csproj|d:\\github\\fintransfer\\fintransfer\\fintransfer.webapi\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{CC784CE9-9FEA-0AF8-34D1-49C2B74BCAAA}|FinTransfer.WebAPI\\FinTransfer.WebAPI.csproj|solutionrelative:fintransfer.webapi\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{9BB15B4F-AEA4-9312-3CED-0290D4E37E9B}|FinTransfer.Test\\FinTransfer.Test.csproj|d:\\github\\fintransfer\\fintransfer\\fintransfer.test\\loadtests\\heavy-load-test.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
       "RelativeMoniker": "D:0:0:{9BB15B4F-AEA4-9312-3CED-0290D4E37E9B}|FinTransfer.Test\\FinTransfer.Test.csproj|solutionrelative:fintransfer.test\\loadtests\\heavy-load-test.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{811BCB79-971E-23BA-8A18-5BD46F1EE80D}|FinTransfer.Application\\FinTransfer.Application.csproj|d:\\github\\fintransfer\\fintransfer\\fintransfer.application\\features\\commands\\transfer\\transfercommandhandler.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{811BCB79-971E-23BA-8A18-5BD46F1EE80D}|FinTransfer.Application\\FinTransfer.Application.csproj|solutionrelative:fintransfer.application\\features\\commands\\transfer\\transfercommandhandler.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{811BCB79-971E-23BA-8A18-5BD46F1EE80D}|FinTransfer.Application\\FinTransfer.Application.csproj|d:\\github\\fintransfer\\fintransfer\\fintransfer.application\\features\\commands\\deposit\\depositcommandhandler.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{811BCB79-971E-23BA-8A18-5BD46F1EE80D}|FinTransfer.Application\\FinTransfer.Application.csproj|solutionrelative:fintransfer.application\\features\\commands\\deposit\\depositcommandhandler.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{811BCB79-971E-23BA-8A18-5BD46F1EE80D}|FinTransfer.Application\\FinTransfer.Application.csproj|d:\\github\\fintransfer\\fintransfer\\fintransfer.application\\features\\commands\\accounts\\createaccount\\createaccountcommandhandler.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{811BCB79-971E-23BA-8A18-5BD46F1EE80D}|FinTransfer.Application\\FinTransfer.Application.csproj|solutionrelative:fintransfer.application\\features\\commands\\accounts\\createaccount\\createaccountcommandhandler.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{811BCB79-971E-23BA-8A18-5BD46F1EE80D}|FinTransfer.Application\\FinTransfer.Application.csproj|d:\\github\\fintransfer\\fintransfer\\fintransfer.application\\features\\commands\\customers\\createcustomer\\createcustomercommandhandler.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{811BCB79-971E-23BA-8A18-5BD46F1EE80D}|FinTransfer.Application\\FinTransfer.Application.csproj|solutionrelative:fintransfer.application\\features\\commands\\customers\\createcustomer\\createcustomercommandhandler.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{089100B1-113F-4E66-888A-E83F3999EAFD}|Solution Items{089100B1-113F-4E66-888A-E83F3999EAFD}|D:\\Github\\FinTransfer\\FinTransfer\\deploy-test.sh||{3B902123-F8A7-4915-9F01-361F908088D0}",
@@ -77,10 +149,6 @@
     {
       "AbsoluteMoniker": "D:0:0:{6B592E7D-8156-1D55-35E6-69B04277BFB6}|FinTransfer.Hangfire\\FinTransfer.Hangfire.csproj|d:\\github\\fintransfer\\fintransfer\\fintransfer.hangfire\\jobs\\balancereconciliationjob.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{6B592E7D-8156-1D55-35E6-69B04277BFB6}|FinTransfer.Hangfire\\FinTransfer.Hangfire.csproj|solutionrelative:fintransfer.hangfire\\jobs\\balancereconciliationjob.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{811BCB79-971E-23BA-8A18-5BD46F1EE80D}|FinTransfer.Application\\FinTransfer.Application.csproj|d:\\github\\fintransfer\\fintransfer\\fintransfer.application\\features\\commands\\accounts\\updateaccountstatus\\updateaccountstatuscommandhandler.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{811BCB79-971E-23BA-8A18-5BD46F1EE80D}|FinTransfer.Application\\FinTransfer.Application.csproj|solutionrelative:fintransfer.application\\features\\commands\\accounts\\updateaccountstatus\\updateaccountstatuscommandhandler.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -103,6 +171,227 @@
             {
               "$type": "Document",
               "DocumentIndex": 0,
+              "Title": "GetTransactionByReferenceQueryHandler.cs",
+              "DocumentMoniker": "D:\\Github\\FinTransfer\\FinTransfer\\FinTransfer.Application\\Features\\Queries\\Transactions\\GetTransactionByReference\\GetTransactionByReferenceQueryHandler.cs",
+              "RelativeDocumentMoniker": "FinTransfer.Application\\Features\\Queries\\Transactions\\GetTransactionByReference\\GetTransactionByReferenceQueryHandler.cs",
+              "ToolTip": "D:\\Github\\FinTransfer\\FinTransfer\\FinTransfer.Application\\Features\\Queries\\Transactions\\GetTransactionByReference\\GetTransactionByReferenceQueryHandler.cs",
+              "RelativeToolTip": "FinTransfer.Application\\Features\\Queries\\Transactions\\GetTransactionByReference\\GetTransactionByReferenceQueryHandler.cs",
+              "ViewState": "AgIAAGIAAAAAAAAAAADwv3YAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-03T09:46:36.659Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "GetTransactionByIdQueryHandler.cs",
+              "DocumentMoniker": "D:\\Github\\FinTransfer\\FinTransfer\\FinTransfer.Application\\Features\\Queries\\Transactions\\GetTransactionById\\GetTransactionByIdQueryHandler.cs",
+              "RelativeDocumentMoniker": "FinTransfer.Application\\Features\\Queries\\Transactions\\GetTransactionById\\GetTransactionByIdQueryHandler.cs",
+              "ToolTip": "D:\\Github\\FinTransfer\\FinTransfer\\FinTransfer.Application\\Features\\Queries\\Transactions\\GetTransactionById\\GetTransactionByIdQueryHandler.cs",
+              "RelativeToolTip": "FinTransfer.Application\\Features\\Queries\\Transactions\\GetTransactionById\\GetTransactionByIdQueryHandler.cs",
+              "ViewState": "AgIAAGAAAAAAAAAAAADwv3QAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-03T09:45:55.089Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "GetAccountLedgerQueryHandler.cs",
+              "DocumentMoniker": "D:\\Github\\FinTransfer\\FinTransfer\\FinTransfer.Application\\Features\\Queries\\Transactions\\GetAccountLedger\\GetAccountLedgerQueryHandler.cs",
+              "RelativeDocumentMoniker": "FinTransfer.Application\\Features\\Queries\\Transactions\\GetAccountLedger\\GetAccountLedgerQueryHandler.cs",
+              "ToolTip": "D:\\Github\\FinTransfer\\FinTransfer\\FinTransfer.Application\\Features\\Queries\\Transactions\\GetAccountLedger\\GetAccountLedgerQueryHandler.cs",
+              "RelativeToolTip": "FinTransfer.Application\\Features\\Queries\\Transactions\\GetAccountLedger\\GetAccountLedgerQueryHandler.cs",
+              "ViewState": "AgIAAHAAAAAAAAAAAADwv4QAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-03T09:45:25.123Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "GetSystemOverviewQueryHandler.cs",
+              "DocumentMoniker": "D:\\Github\\FinTransfer\\FinTransfer\\FinTransfer.Application\\Features\\Queries\\Reports\\GetSystemOverview\\GetSystemOverviewQueryHandler.cs",
+              "RelativeDocumentMoniker": "FinTransfer.Application\\Features\\Queries\\Reports\\GetSystemOverview\\GetSystemOverviewQueryHandler.cs",
+              "ToolTip": "D:\\Github\\FinTransfer\\FinTransfer\\FinTransfer.Application\\Features\\Queries\\Reports\\GetSystemOverview\\GetSystemOverviewQueryHandler.cs",
+              "RelativeToolTip": "FinTransfer.Application\\Features\\Queries\\Reports\\GetSystemOverview\\GetSystemOverviewQueryHandler.cs",
+              "ViewState": "AgIAADYAAAAAAAAAAAAqwE0AAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-03T09:44:53.873Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "GetPeriodicTransactionReportQueryHandler.cs",
+              "DocumentMoniker": "D:\\Github\\FinTransfer\\FinTransfer\\FinTransfer.Application\\Features\\Queries\\Reports\\GetPeriodicTransactionReport\\GetPeriodicTransactionReportQueryHandler.cs",
+              "RelativeDocumentMoniker": "FinTransfer.Application\\Features\\Queries\\Reports\\GetPeriodicTransactionReport\\GetPeriodicTransactionReportQueryHandler.cs",
+              "ToolTip": "D:\\Github\\FinTransfer\\FinTransfer\\FinTransfer.Application\\Features\\Queries\\Reports\\GetPeriodicTransactionReport\\GetPeriodicTransactionReportQueryHandler.cs",
+              "RelativeToolTip": "FinTransfer.Application\\Features\\Queries\\Reports\\GetPeriodicTransactionReport\\GetPeriodicTransactionReportQueryHandler.cs",
+              "ViewState": "AgIAAEsAAAAAAAAAAAAqwGIAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-03T09:44:39.787Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "GetDailySummaryReportsQueryHandler.cs",
+              "DocumentMoniker": "D:\\Github\\FinTransfer\\FinTransfer\\FinTransfer.Application\\Features\\Queries\\Reports\\GetDailySummaryReports\\GetDailySummaryReportsQueryHandler.cs",
+              "RelativeDocumentMoniker": "FinTransfer.Application\\Features\\Queries\\Reports\\GetDailySummaryReports\\GetDailySummaryReportsQueryHandler.cs",
+              "ToolTip": "D:\\Github\\FinTransfer\\FinTransfer\\FinTransfer.Application\\Features\\Queries\\Reports\\GetDailySummaryReports\\GetDailySummaryReportsQueryHandler.cs",
+              "RelativeToolTip": "FinTransfer.Application\\Features\\Queries\\Reports\\GetDailySummaryReports\\GetDailySummaryReportsQueryHandler.cs",
+              "ViewState": "AgIAAEsAAAAAAAAAAAAqwGIAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-03T09:44:15.729Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "GetAccountFinancialSummaryQueryHandler.cs",
+              "DocumentMoniker": "D:\\Github\\FinTransfer\\FinTransfer\\FinTransfer.Application\\Features\\Queries\\Reports\\GetAccountFinancialSummary\\GetAccountFinancialSummaryQueryHandler.cs",
+              "RelativeDocumentMoniker": "FinTransfer.Application\\Features\\Queries\\Reports\\GetAccountFinancialSummary\\GetAccountFinancialSummaryQueryHandler.cs",
+              "ToolTip": "D:\\Github\\FinTransfer\\FinTransfer\\FinTransfer.Application\\Features\\Queries\\Reports\\GetAccountFinancialSummary\\GetAccountFinancialSummaryQueryHandler.cs",
+              "RelativeToolTip": "FinTransfer.Application\\Features\\Queries\\Reports\\GetAccountFinancialSummary\\GetAccountFinancialSummaryQueryHandler.cs",
+              "ViewState": "AgIAAGkAAAAAAAAAAAAqwIAAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-03T09:43:55.291Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "GetCustomersQueryHandler.cs",
+              "DocumentMoniker": "D:\\Github\\FinTransfer\\FinTransfer\\FinTransfer.Application\\Features\\Queries\\Customers\\GetCustomers\\GetCustomersQueryHandler.cs",
+              "RelativeDocumentMoniker": "FinTransfer.Application\\Features\\Queries\\Customers\\GetCustomers\\GetCustomersQueryHandler.cs",
+              "ToolTip": "D:\\Github\\FinTransfer\\FinTransfer\\FinTransfer.Application\\Features\\Queries\\Customers\\GetCustomers\\GetCustomersQueryHandler.cs",
+              "RelativeToolTip": "FinTransfer.Application\\Features\\Queries\\Customers\\GetCustomers\\GetCustomersQueryHandler.cs",
+              "ViewState": "AgIAAE8AAAAAAAAAAAAkwGgAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-03T09:43:22.511Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "GetCustomerByIdQueryHandler.cs",
+              "DocumentMoniker": "D:\\Github\\FinTransfer\\FinTransfer\\FinTransfer.Application\\Features\\Queries\\Customers\\GetCustomerById\\GetCustomerByIdQueryHandler.cs",
+              "RelativeDocumentMoniker": "FinTransfer.Application\\Features\\Queries\\Customers\\GetCustomerById\\GetCustomerByIdQueryHandler.cs",
+              "ToolTip": "D:\\Github\\FinTransfer\\FinTransfer\\FinTransfer.Application\\Features\\Queries\\Customers\\GetCustomerById\\GetCustomerByIdQueryHandler.cs",
+              "RelativeToolTip": "FinTransfer.Application\\Features\\Queries\\Customers\\GetCustomerById\\GetCustomerByIdQueryHandler.cs",
+              "ViewState": "AgIAAD4AAAAAAAAAAAAkwFcAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-03T09:43:09.479Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "GetCustomerAccountsQueryHandler.cs",
+              "DocumentMoniker": "D:\\Github\\FinTransfer\\FinTransfer\\FinTransfer.Application\\Features\\Queries\\Accounts\\GetCustomerAccounts\\GetCustomerAccountsQueryHandler.cs",
+              "RelativeDocumentMoniker": "FinTransfer.Application\\Features\\Queries\\Accounts\\GetCustomerAccounts\\GetCustomerAccountsQueryHandler.cs",
+              "ToolTip": "D:\\Github\\FinTransfer\\FinTransfer\\FinTransfer.Application\\Features\\Queries\\Accounts\\GetCustomerAccounts\\GetCustomerAccountsQueryHandler.cs",
+              "RelativeToolTip": "FinTransfer.Application\\Features\\Queries\\Accounts\\GetCustomerAccounts\\GetCustomerAccountsQueryHandler.cs",
+              "ViewState": "AgIAAEUAAAAAAAAAAAAkwF4AAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-03T09:42:47.236Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "GetAccountLedgerQueryHandler.cs",
+              "DocumentMoniker": "D:\\Github\\FinTransfer\\FinTransfer\\FinTransfer.Application\\Features\\Queries\\Accounts\\GetAccountLedger\\GetAccountLedgerQueryHandler.cs",
+              "RelativeDocumentMoniker": "FinTransfer.Application\\Features\\Queries\\Accounts\\GetAccountLedger\\GetAccountLedgerQueryHandler.cs",
+              "ToolTip": "D:\\Github\\FinTransfer\\FinTransfer\\FinTransfer.Application\\Features\\Queries\\Accounts\\GetAccountLedger\\GetAccountLedgerQueryHandler.cs",
+              "RelativeToolTip": "FinTransfer.Application\\Features\\Queries\\Accounts\\GetAccountLedger\\GetAccountLedgerQueryHandler.cs",
+              "ViewState": "AgIAAIsAAAAAAAAAAAAkwKQAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-03T09:42:02.932Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "GetAccountByIdQueryHandler.cs",
+              "DocumentMoniker": "D:\\Github\\FinTransfer\\FinTransfer\\FinTransfer.Application\\Features\\Queries\\Accounts\\GetAccountById\\GetAccountByIdQueryHandler.cs",
+              "RelativeDocumentMoniker": "FinTransfer.Application\\Features\\Queries\\Accounts\\GetAccountById\\GetAccountByIdQueryHandler.cs",
+              "ToolTip": "D:\\Github\\FinTransfer\\FinTransfer\\FinTransfer.Application\\Features\\Queries\\Accounts\\GetAccountById\\GetAccountByIdQueryHandler.cs",
+              "RelativeToolTip": "FinTransfer.Application\\Features\\Queries\\Accounts\\GetAccountById\\GetAccountByIdQueryHandler.cs",
+              "ViewState": "AgIAABoAAAAAAAAAAAAUwFYAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-03T09:41:07.713Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 17,
+              "Title": "LoginCommandHandler.cs",
+              "DocumentMoniker": "D:\\Github\\FinTransfer\\FinTransfer\\FinTransfer.Application\\Features\\Commands\\Auth\\Login\\LoginCommandHandler.cs",
+              "RelativeDocumentMoniker": "FinTransfer.Application\\Features\\Commands\\Auth\\Login\\LoginCommandHandler.cs",
+              "ToolTip": "D:\\Github\\FinTransfer\\FinTransfer\\FinTransfer.Application\\Features\\Commands\\Auth\\Login\\LoginCommandHandler.cs",
+              "RelativeToolTip": "FinTransfer.Application\\Features\\Commands\\Auth\\Login\\LoginCommandHandler.cs",
+              "ViewState": "AgIAADoAAAAAAAAAAAAUwGIAAAAdAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-03T09:38:06.803Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 21,
+              "Title": "DbConnectionExtensions.cs",
+              "DocumentMoniker": "D:\\Github\\FinTransfer\\FinTransfer\\FinTransfer.Infrastructure\\Extensions\\DbConnectionExtensions.cs",
+              "RelativeDocumentMoniker": "FinTransfer.Infrastructure\\Extensions\\DbConnectionExtensions.cs",
+              "ToolTip": "D:\\Github\\FinTransfer\\FinTransfer\\FinTransfer.Infrastructure\\Extensions\\DbConnectionExtensions.cs",
+              "RelativeToolTip": "FinTransfer.Infrastructure\\Extensions\\DbConnectionExtensions.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAB8AAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-03T09:33:46.583Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 19,
+              "Title": "ExceptionBehavior.cs",
+              "DocumentMoniker": "D:\\Github\\FinTransfer\\FinTransfer\\FinTransfer.Application\\Common\\Behaviors\\ExceptionBehavior.cs",
+              "RelativeDocumentMoniker": "FinTransfer.Application\\Common\\Behaviors\\ExceptionBehavior.cs",
+              "ToolTip": "D:\\Github\\FinTransfer\\FinTransfer\\FinTransfer.Application\\Common\\Behaviors\\ExceptionBehavior.cs",
+              "RelativeToolTip": "FinTransfer.Application\\Common\\Behaviors\\ExceptionBehavior.cs",
+              "ViewState": "AgIAAEMAAAAAAAAAAAAIwGYAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-03T09:30:25.146Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "WithdrawCommandHandler.cs",
+              "DocumentMoniker": "D:\\Github\\FinTransfer\\FinTransfer\\FinTransfer.Application\\Features\\Commands\\Withdraw\\WithdrawCommandHandler.cs",
+              "RelativeDocumentMoniker": "FinTransfer.Application\\Features\\Commands\\Withdraw\\WithdrawCommandHandler.cs",
+              "ToolTip": "D:\\Github\\FinTransfer\\FinTransfer\\FinTransfer.Application\\Features\\Commands\\Withdraw\\WithdrawCommandHandler.cs",
+              "RelativeToolTip": "FinTransfer.Application\\Features\\Commands\\Withdraw\\WithdrawCommandHandler.cs",
+              "ViewState": "AgIAANEAAAAAAAAAAAAUwOwAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-03T09:26:49.563Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "UpdateCustomerCommandHandler.cs",
+              "DocumentMoniker": "D:\\Github\\FinTransfer\\FinTransfer\\FinTransfer.Application\\Features\\Commands\\Customers\\UpdateCustomer\\UpdateCustomerCommandHandler.cs",
+              "RelativeDocumentMoniker": "FinTransfer.Application\\Features\\Commands\\Customers\\UpdateCustomer\\UpdateCustomerCommandHandler.cs",
+              "ToolTip": "D:\\Github\\FinTransfer\\FinTransfer\\FinTransfer.Application\\Features\\Commands\\Customers\\UpdateCustomer\\UpdateCustomerCommandHandler.cs",
+              "RelativeToolTip": "FinTransfer.Application\\Features\\Commands\\Customers\\UpdateCustomer\\UpdateCustomerCommandHandler.cs",
+              "ViewState": "AgIAAJ8AAAAAAAAAAAAUwLoAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-03T09:24:40.574Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 23,
               "Title": "deploy.sh",
               "DocumentMoniker": "D:\\Github\\FinTransfer\\FinTransfer\\deploy.sh",
               "RelativeDocumentMoniker": "deploy.sh",
@@ -115,46 +404,46 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 8,
+              "DocumentIndex": 13,
               "Title": "TransferCommandHandler.cs",
               "DocumentMoniker": "D:\\Github\\FinTransfer\\FinTransfer\\FinTransfer.Application\\Features\\Commands\\Transfer\\TransferCommandHandler.cs",
               "RelativeDocumentMoniker": "FinTransfer.Application\\Features\\Commands\\Transfer\\TransferCommandHandler.cs",
               "ToolTip": "D:\\Github\\FinTransfer\\FinTransfer\\FinTransfer.Application\\Features\\Commands\\Transfer\\TransferCommandHandler.cs",
               "RelativeToolTip": "FinTransfer.Application\\Features\\Commands\\Transfer\\TransferCommandHandler.cs",
-              "ViewState": "AgIAAAYAAAAAAAAAAAAAABIAAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAAA8BAAAAAAAAAAAUwCoBAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-02T19:58:42.826Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 9,
+              "DocumentIndex": 14,
               "Title": "DepositCommandHandler.cs",
               "DocumentMoniker": "D:\\Github\\FinTransfer\\FinTransfer\\FinTransfer.Application\\Features\\Commands\\Deposit\\DepositCommandHandler.cs",
               "RelativeDocumentMoniker": "FinTransfer.Application\\Features\\Commands\\Deposit\\DepositCommandHandler.cs",
               "ToolTip": "D:\\Github\\FinTransfer\\FinTransfer\\FinTransfer.Application\\Features\\Commands\\Deposit\\DepositCommandHandler.cs",
               "RelativeToolTip": "FinTransfer.Application\\Features\\Commands\\Deposit\\DepositCommandHandler.cs",
-              "ViewState": "AgIAAAMAAAAAAAAAAAAAABIAAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAALsAAAAAAAAAAAAUwNYAAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-02T19:58:32.96Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 11,
+              "DocumentIndex": 16,
               "Title": "CreateCustomerCommandHandler.cs",
               "DocumentMoniker": "D:\\Github\\FinTransfer\\FinTransfer\\FinTransfer.Application\\Features\\Commands\\Customers\\CreateCustomer\\CreateCustomerCommandHandler.cs",
               "RelativeDocumentMoniker": "FinTransfer.Application\\Features\\Commands\\Customers\\CreateCustomer\\CreateCustomerCommandHandler.cs",
               "ToolTip": "D:\\Github\\FinTransfer\\FinTransfer\\FinTransfer.Application\\Features\\Commands\\Customers\\CreateCustomer\\CreateCustomerCommandHandler.cs",
               "RelativeToolTip": "FinTransfer.Application\\Features\\Commands\\Customers\\CreateCustomer\\CreateCustomerCommandHandler.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAAG4AAAAAAAAAAAAUwIkAAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-02T19:58:09.395Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 12,
+              "DocumentIndex": 30,
               "Title": "deploy-test.sh",
               "DocumentMoniker": "D:\\Github\\FinTransfer\\FinTransfer\\deploy-test.sh",
               "RelativeDocumentMoniker": "deploy-test.sh",
@@ -162,25 +451,24 @@
               "RelativeToolTip": "deploy-test.sh",
               "ViewState": "AgIAAAQAAAAAAAAAAAAQwB0AAAAvAAAAAAAAAA==",
               "Icon": "00000000-0000-0000-0000-000000000000.000000|",
-              "WhenOpened": "2026-12-02T19:52:38.013Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-02T19:52:38.013Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 6,
+              "DocumentIndex": 22,
               "Title": "Program.cs",
               "DocumentMoniker": "D:\\Github\\FinTransfer\\FinTransfer\\FinTransfer.WebAPI\\Program.cs",
               "RelativeDocumentMoniker": "FinTransfer.WebAPI\\Program.cs",
               "ToolTip": "D:\\Github\\FinTransfer\\FinTransfer\\FinTransfer.WebAPI\\Program.cs",
               "RelativeToolTip": "FinTransfer.WebAPI\\Program.cs",
-              "ViewState": "AgIAAJwAAAAAAAAAAAAswJsAAAAuAAAAAAAAAA==",
+              "ViewState": "AgIAAFMAAAAAAAAAAAAmwGEAAAANAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-02T19:50:52.27Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 7,
+              "DocumentIndex": 29,
               "Title": "heavy-load-test.js",
               "DocumentMoniker": "D:\\Github\\FinTransfer\\FinTransfer\\FinTransfer.Test\\LoadTests\\heavy-load-test.js",
               "RelativeDocumentMoniker": "FinTransfer.Test\\LoadTests\\heavy-load-test.js",
@@ -188,12 +476,11 @@
               "RelativeToolTip": "FinTransfer.Test\\LoadTests\\heavy-load-test.js",
               "ViewState": "AgIAAAkAAAAAAAAAAAAAABsAAAACAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
-              "WhenOpened": "2026-12-02T19:48:12.307Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-02T19:48:12.307Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 24,
               "Title": "TransactionsController.cs",
               "DocumentMoniker": "D:\\Github\\FinTransfer\\FinTransfer\\FinTransfer.WebAPI\\Controllers\\TransactionsController.cs",
               "RelativeDocumentMoniker": "FinTransfer.WebAPI\\Controllers\\TransactionsController.cs",
@@ -201,12 +488,11 @@
               "RelativeToolTip": "FinTransfer.WebAPI\\Controllers\\TransactionsController.cs",
               "ViewState": "AgIAAB8AAAAAAAAAAAAgwDIAAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-02T19:47:13.723Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-02T19:47:13.723Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 25,
               "Title": "ReportsController.cs",
               "DocumentMoniker": "D:\\Github\\FinTransfer\\FinTransfer\\FinTransfer.WebAPI\\Controllers\\ReportsController.cs",
               "RelativeDocumentMoniker": "FinTransfer.WebAPI\\Controllers\\ReportsController.cs",
@@ -214,12 +500,11 @@
               "RelativeToolTip": "FinTransfer.WebAPI\\Controllers\\ReportsController.cs",
               "ViewState": "AgIAADEAAAAAAAAAAAAowEYAAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-02T19:47:09.448Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-02T19:47:09.448Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 3,
+              "DocumentIndex": 26,
               "Title": "CustomersController.cs",
               "DocumentMoniker": "D:\\Github\\FinTransfer\\FinTransfer\\FinTransfer.WebAPI\\Controllers\\CustomersController.cs",
               "RelativeDocumentMoniker": "FinTransfer.WebAPI\\Controllers\\CustomersController.cs",
@@ -227,12 +512,11 @@
               "RelativeToolTip": "FinTransfer.WebAPI\\Controllers\\CustomersController.cs",
               "ViewState": "AgIAACYAAAAAAAAAAAAkwDoAAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-02T19:47:05.117Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-02T19:47:05.117Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 4,
+              "DocumentIndex": 27,
               "Title": "AuthController.cs",
               "DocumentMoniker": "D:\\Github\\FinTransfer\\FinTransfer\\FinTransfer.WebAPI\\Controllers\\AuthController.cs",
               "RelativeDocumentMoniker": "FinTransfer.WebAPI\\Controllers\\AuthController.cs",
@@ -240,12 +524,11 @@
               "RelativeToolTip": "FinTransfer.WebAPI\\Controllers\\AuthController.cs",
               "ViewState": "AgIAAAgAAAAAAAAAAAAgwBsAAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-02T19:47:00.808Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-02T19:47:00.808Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 5,
+              "DocumentIndex": 28,
               "Title": "AccountsController.cs",
               "DocumentMoniker": "D:\\Github\\FinTransfer\\FinTransfer\\FinTransfer.WebAPI\\Controllers\\AccountsController.cs",
               "RelativeDocumentMoniker": "FinTransfer.WebAPI\\Controllers\\AccountsController.cs",
@@ -253,12 +536,11 @@
               "RelativeToolTip": "FinTransfer.WebAPI\\Controllers\\AccountsController.cs",
               "ViewState": "AgIAAEAAAAAAAAAAAAAswFYAAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-02T19:46:54.23Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-02T19:46:54.23Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 13,
+              "DocumentIndex": 31,
               "Title": "docker-compose.yml",
               "DocumentMoniker": "D:\\Github\\FinTransfer\\FinTransfer\\docker-compose.yml",
               "RelativeDocumentMoniker": "docker-compose.yml",
@@ -266,12 +548,11 @@
               "RelativeToolTip": "docker-compose.yml",
               "ViewState": "AgIAABABAAAAAAAAAAAAwCkBAAASAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003775|",
-              "WhenOpened": "2026-12-02T19:34:30.245Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-02T19:34:30.245Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 14,
+              "DocumentIndex": 32,
               "Title": ".env",
               "DocumentMoniker": "D:\\Github\\FinTransfer\\FinTransfer\\.env",
               "RelativeDocumentMoniker": ".env",
@@ -279,12 +560,11 @@
               "RelativeToolTip": ".env",
               "ViewState": "AgIAABwAAAAAAAAAAAAcwDcAAAASAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
-              "WhenOpened": "2026-12-02T19:33:09.703Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-02T19:33:09.703Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 16,
+              "DocumentIndex": 34,
               "Title": "DailySummaryReportJobTests.cs",
               "DocumentMoniker": "D:\\Github\\FinTransfer\\FinTransfer\\FinTransfer.Test\\Tests\\Jobs\\DailySummaryReportJobTests.cs",
               "RelativeDocumentMoniker": "FinTransfer.Test\\Tests\\Jobs\\DailySummaryReportJobTests.cs",
@@ -292,12 +572,11 @@
               "RelativeToolTip": "FinTransfer.Test\\Tests\\Jobs\\DailySummaryReportJobTests.cs",
               "ViewState": "AgIAAG4AAAAAAAAAAAAjwHsAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-02T19:07:41.769Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-02T19:07:41.769Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 15,
+              "DocumentIndex": 33,
               "Title": "DailySummaryReportJob.cs",
               "DocumentMoniker": "D:\\Github\\FinTransfer\\FinTransfer\\FinTransfer.Hangfire\\Jobs\\DailySummaryReportJob.cs",
               "RelativeDocumentMoniker": "FinTransfer.Hangfire\\Jobs\\DailySummaryReportJob.cs",
@@ -305,12 +584,11 @@
               "RelativeToolTip": "FinTransfer.Hangfire\\Jobs\\DailySummaryReportJob.cs",
               "ViewState": "AgIAAFcAAAAAAAAAAAAYwA8AAAAYAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-02T19:07:05.635Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-02T19:07:05.635Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 17,
+              "DocumentIndex": 35,
               "Title": "BalanceReconciliationJobTests.cs",
               "DocumentMoniker": "D:\\Github\\FinTransfer\\FinTransfer\\FinTransfer.Test\\Tests\\Jobs\\BalanceReconciliationJobTests.cs",
               "RelativeDocumentMoniker": "FinTransfer.Test\\Tests\\Jobs\\BalanceReconciliationJobTests.cs",
@@ -318,12 +596,11 @@
               "RelativeToolTip": "FinTransfer.Test\\Tests\\Jobs\\BalanceReconciliationJobTests.cs",
               "ViewState": "AgIAAMIAAAAAAAAAAAAYwNIAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-02T19:06:40.517Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-02T19:06:40.517Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 18,
+              "DocumentIndex": 36,
               "Title": "BalanceReconciliationJob.cs",
               "DocumentMoniker": "D:\\Github\\FinTransfer\\FinTransfer\\FinTransfer.Hangfire\\Jobs\\BalanceReconciliationJob.cs",
               "RelativeDocumentMoniker": "FinTransfer.Hangfire\\Jobs\\BalanceReconciliationJob.cs",
@@ -331,31 +608,30 @@
               "RelativeToolTip": "FinTransfer.Hangfire\\Jobs\\BalanceReconciliationJob.cs",
               "ViewState": "AgIAAC0AAAAAAAAAAAAYwEgAAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-02T19:05:45.668Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-02T19:05:45.668Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 19,
+              "DocumentIndex": 18,
               "Title": "UpdateAccountStatusCommandHandler.cs",
               "DocumentMoniker": "D:\\Github\\FinTransfer\\FinTransfer\\FinTransfer.Application\\Features\\Commands\\Accounts\\UpdateAccountStatus\\UpdateAccountStatusCommandHandler.cs",
               "RelativeDocumentMoniker": "FinTransfer.Application\\Features\\Commands\\Accounts\\UpdateAccountStatus\\UpdateAccountStatusCommandHandler.cs",
               "ToolTip": "D:\\Github\\FinTransfer\\FinTransfer\\FinTransfer.Application\\Features\\Commands\\Accounts\\UpdateAccountStatus\\UpdateAccountStatusCommandHandler.cs",
               "RelativeToolTip": "FinTransfer.Application\\Features\\Commands\\Accounts\\UpdateAccountStatus\\UpdateAccountStatusCommandHandler.cs",
-              "ViewState": "AgIAABIAAAAAAAAAAAAjwBUAAABFAAAAAAAAAA==",
+              "ViewState": "AgIAABYAAAAAAAAAAAAQwIYAAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-02T19:01:55.12Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 10,
+              "DocumentIndex": 20,
               "Title": "CreateAccountCommandHandler.cs",
               "DocumentMoniker": "D:\\Github\\FinTransfer\\FinTransfer\\FinTransfer.Application\\Features\\Commands\\Accounts\\CreateAccount\\CreateAccountCommandHandler.cs",
               "RelativeDocumentMoniker": "FinTransfer.Application\\Features\\Commands\\Accounts\\CreateAccount\\CreateAccountCommandHandler.cs",
               "ToolTip": "D:\\Github\\FinTransfer\\FinTransfer\\FinTransfer.Application\\Features\\Commands\\Accounts\\CreateAccount\\CreateAccountCommandHandler.cs",
               "RelativeToolTip": "FinTransfer.Application\\Features\\Commands\\Accounts\\CreateAccount\\CreateAccountCommandHandler.cs",
-              "ViewState": "AgIAAAMAAAAAAAAAAAAAAAwAAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAIAAAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-02T19:01:33.885Z",
               "EditorCaption": ""

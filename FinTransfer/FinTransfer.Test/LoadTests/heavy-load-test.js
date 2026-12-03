@@ -14,8 +14,8 @@ export const options = {
             executor: 'ramping-vus',
             startVUs: 10,
             stages: [
-                { duration: '10s', target: 40 },  // 40 eşzamanlı kullanıcıya ısınma
-                { duration: '25s', target: 100 }, // Max Pool Size (100) ile birebir zirve yük
+                { duration: '10s', target: 150 }, // 150 eşzamanlı kullanıcıya ısınma
+                { duration: '25s', target: 500 }, // 500 VU zirve yük
                 { duration: '10s', target: 0 },   // Kademeli soğuma
             ],
             gracefulRampDown: '10s',
