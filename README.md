@@ -26,6 +26,7 @@ Solution toplam **9 projeden** oluşuyor:
   * `DailySummaryReportJob`: Son 24 saatteki işlemleri para birimi ve işlem tipine göre gruplayıp yöneticiye HTML tablo olarak mail atar.
 * **FinTransfer.Test:** İzole PostgreSQL ve Redis üzerinde çalışan xUnit entegrasyon testleri ve k6 yük testi scripti.
 
+
 ## Neyi Neden Kullandım?
 
 * **EF Core + Dapper (Hibrit Kullanım):** Tablo şemalarını, migration'ları ve MassTransit Outbox/Inbox tablolarını EF Core yönetiyor. Para yatırma, çekme, transfer gibi kritik yazma işlemlerini ve rapor sorgularını ise performans ve tam kontrol için ham SQL + Dapper ile yazdım.
@@ -37,6 +38,7 @@ Solution toplam **9 projeden** oluşuyor:
 * **Rate Limiting:** Health ve Swagger uçları hariç; para hareketi içeren yazma isteklerine dakikada **20**, okuma isteklerine ise dakikada **100** istek sınırı koydum.
 * **Neden MailHog?** Gerçek bir SMTP sunucusu veya ücretli mail/SMS servisi bağlamak yerine, transfer sonrası oluşan dekont maillerini ve Hangfire günlük raporlarını yerel ortamda arayüzden (`8025` portu) kolayca yakalayıp test edebilmek için MailHog kullandım.
 * **Grafana + Loki + Promtail:** Tüm servisler Serilog ile JSON formatında log basıyor. Promtail bu logları Docker container'larından toplayıp Loki'ye aktarıyor, Grafana (`3000` portu) üzerinden de tek ekrandan takip edebiliyorum.
+
 
 ## Klasör Yapısı
 
@@ -62,11 +64,13 @@ FinTransfer/
 └── deploy-test.sh               # İzole test ortamını çalıştıran script
 ```
 
+
 ## Kurulum ve Çalıştırma
 
 Projeyi doğrudan Docker Compose üzerinden ayağa kaldırıyorum. `.env` dosyasındaki varsayılan ayarlarla tüm servisler kendi izole ağında (`fintransfer-net`) çalışıyor. Bu şekilde projeyi ayağa kaldırmak proje henüz sunucuya gitmeden localde olası hataları erken tespit edip çözüme kavuşturmayı sağlıyor.
 
 Sistemi başlatmak için:
+
 ```bash
 chmod +x deploy.sh
 ./deploy.sh
@@ -92,9 +96,11 @@ chmod +x deploy.sh
 3. **Hesap ve İşlemler:** Açılan oturum üzerinden `POST /api/Accounts` ile hesap açılır; `/api/Transactions/deposit`, `/withdraw` ve `/transfer` uçlarıyla para hareketleri yapılır.
 4. **Geçmiş ve Raporlar:** `GET /api/Accounts/{id}/ledger` ile tarih, tutar, işlem tipi filtreli ve sayfalı defter kayıtları; `/api/Reports` altındaki uçlarla da günlük, periyodik ve hesap bazlı özetler çekilir.
 
+
 ## Testler
 
 ### Entegrasyon ve Birim Testleri
+
 Testler canlı veritabanına dokunmaz. `deploy-test.sh` çalıştırıldığında Docker üzerinden geçici bir PostgreSQL (`5433` portu, `tmpfs` üzerinde RAM'de çalışır) ve geçici bir Redis (`6380` portu) ayağa kalkar, test migration'ı atılır ve xUnit testleri koşulur.
 
 ```bash
@@ -103,9 +109,20 @@ chmod +x deploy-test.sh
 ```
 
 ### Yük ve Eşzamanlılık Testleri (k6)
-`FinTransfer.Test/LoadTests/heavy-load-test.js` scripti ile sadece iki hesap arasında aynı anda yüksek hacimli karşılıklı transfer ve okuma istekleri atarak satır kilitleme (`SELECT ... FOR UPDATE`), deadlock önleme ve bakiye tutarlılığını 4 farklı yük seviyesinde test ettim:
+
+`FinTransfer.Test/LoadTests/heavy-load-test.js` scripti ile sadece iki hesap arasında aynı anda yüksek hacimli karşılıklı transfer ve okuma istekleri atarak satır kilitleme (`SELECT ... FOR UPDATE`), deadlock önleme ve bakiye tutarlılığını farklı yük seviyelerinde test ettim:
 
 ```bash
 k6 run FinTransfer.Test/LoadTests/heavy-load-test.js
+```
 
-Test SenaryosuToplam İstekBaşarılı TransferHata / DeadlockMedyan / p(95) SüreBakiye Doğrulaması25 VU (Normal Yük — 40 sn)3.697 (88.25 req/s)737%0.00 (0 hata)13.76 ms / 171.84 ms200.000 TRY == 200.000 TRY (0 sapma)50 VU (Yüksek Kilitleme — 40 sn)5.122 (125.7 req/s)1.022%0.00 (0 hata)29.28 ms / 604.15 ms200.000 TRY == 200.000 TRY (0 sapma)100 VU (Optimizasyon Öncesi — Pool 100)6.117 (133.0 req/s)1.211%1.06 (503, 0 deadlock)34.88 ms / 1.75 s2.000.000 TRY == 2.000.000 TRY (0 sapma)100 VU (Optimizasyon Sonrası — Pool 200)4.497 (96.25 req/s)897%0.00 (0 hata, 0 deadlock)50.01 ms / 2.73 s2.000.000 TRY == 2.000.000 TRY (0 sapma)500 VU (Optimizasyon Öncesi — Pool 100)8.196 (165.5 req/s)476503 Backpressure (0 deadlock)963.05 ms / 4.01 s2.000.000 TRY == 2.000.000 TRY (0 sapma)500 VU (Optimizasyon Sonrası — Pool 200)6.886 (131.29 req/s)1.364%0.04 (3 503, 0 deadlock)924.87 ms / 8.71 s2.000.000 TRY == 2.000.000 TRY (0 sapma)Değerlendirme: Npgsql bağlantı havuzu Maximum Pool Size=200 (ve PostgreSQL max_connections=300) olarak yapılandırılıp Dapper sorgu yaşam döngüsü tek açık bağlantı (EnsureOpenAsync) standardına geçirildikten sonra; 100 VU testinde hata oranı %1.06'dan %0.00'a düştü. 500 VU stres testinde ise başarılı karşılıklı transfer kapasitesi 476'dan 1.364'e (%186 artış) çıkarken toplam hata oranı %0.04 (6.886 istekte yalnızca 3 adet kontrollü 503 zaman aşımı) seviyesinde kaldı. Tüm testlerde toplam bakiye kuruşu kuruşuna korundu ve sıfır deadlock gözlemlendi. (Not: Yüksek VU senaryolarında tüm eşzamanlı işlemler yalnızca 2 sıcak hesap — hot account — üzerinde SELECT ... FOR UPDATE satır kilidi beklediği için p(95) süresi seri kilit kuyruğuna bağlı olarak yükselmektedir.)
+| Test Senaryosu | Toplam İstek | Başarılı Transfer | Hata / Deadlock | Medyan / p(95) Süre | Bakiye Doğrulaması |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **25 VU (Normal Yük — 40 sn)** | 3.697 (`88.25 req/s`) | 737 | `%0.00` (0 hata) | `13.76 ms` / `171.84 ms` | `200.000 TRY == 200.000 TRY` (0 sapma) |
+| **50 VU (Yüksek Kilitleme — 40 sn)** | 5.122 (`125.7 req/s`) | 1.022 | `%0.00` (0 hata) | `29.28 ms` / `604.15 ms` | `200.000 TRY == 200.000 TRY` (0 sapma) |
+| **100 VU (Optimizasyon Öncesi — Pool 100)** | 6.117 (`133.0 req/s`) | 1.211 | `%1.06` (`503`, 0 deadlock) | `34.88 ms` / `1.75 s` | `2.000.000 TRY == 2.000.000 TRY` (0 sapma) |
+| **100 VU (Optimizasyon Sonrası — Pool 200)** | 4.497 (`96.25 req/s`) | 897 | `%0.00` (0 hata, 0 deadlock) | `50.01 ms` / `2.73 s` | `2.000.000 TRY == 2.000.000 TRY` (0 sapma) |
+| **500 VU (Optimizasyon Öncesi — Pool 100)** | 8.196 (`165.5 req/s`) | 476 | `503` Backpressure (0 deadlock) | `963.05 ms` / `4.01 s` | `2.000.000 TRY == 2.000.000 TRY` (0 sapma) |
+| **500 VU (Optimizasyon Sonrası — Pool 200)** | 6.886 (`131.29 req/s`) | 1.364 | `%0.04` (3 `503`, 0 deadlock) | `924.87 ms` / `8.71 s` | `2.000.000 TRY == 2.000.000 TRY` (0 sapma) |
+
+* **Değerlendirme:** Npgsql bağlantı havuzu `Maximum Pool Size=200` (ve PostgreSQL `max_connections=300`) olarak yapılandırılıp Dapper sorgu yaşam döngüsü tek açık bağlantı (`EnsureOpenAsync`) standardına geçirildikten sonra; **100 VU** testinde hata oranı `%1.06`'dan **`%0.00`'a** düştü. **500 VU** stres testinde ise başarılı karşılıklı transfer kapasitesi **476'dan 1.364'e (%186 artış)** çıkarken toplam hata oranı **`%0.04`** (6.886 istekte yalnızca 3 adet kontrollü `503` zaman aşımı) seviyesinde kaldı. Tüm testlerde toplam bakiye kuruşu kuruşuna korundu ve sıfır deadlock gözlemlendi. *(Not: Yüksek VU senaryolarında tüm eşzamanlı işlemler yalnızca 2 sıcak hesap — hot account — üzerinde `SELECT ... FOR UPDATE` satır kilidi beklediği için `p(95)` süresi seri kilit kuyruğuna bağlı olarak yükselmektedir.)*
