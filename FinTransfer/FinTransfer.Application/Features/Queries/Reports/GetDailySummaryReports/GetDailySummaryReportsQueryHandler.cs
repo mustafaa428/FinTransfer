@@ -45,7 +45,7 @@ public sealed class GetDailySummaryReportsQueryHandler(
             request.PageSize);
 
         const string sql = """
-            SELECT COUNT(*)
+            SELECT COUNT(*)::int
             FROM "DailySummaryReports"
             WHERE (@StartDate::date IS NULL OR "ReportDate" >= @StartDate::date)
               AND (@EndDate::date IS NULL OR "ReportDate" <= @EndDate::date)

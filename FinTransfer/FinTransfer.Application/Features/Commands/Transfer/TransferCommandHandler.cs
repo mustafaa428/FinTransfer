@@ -9,6 +9,7 @@ using FinTransfer.Domain.Dtos.Transactions;
 using FinTransfer.Domain.Enums;
 using FinTransfer.Domain.Events;
 using FinTransfer.Infrastructure.Context;
+using FinTransfer.Infrastructure.Extensions;
 using MassTransit;
 using MediatR;
 using Microsoft.EntityFrameworkCore;
@@ -37,6 +38,9 @@ public sealed class TransferCommandHandler(
         if (!currentUser.IsAuthenticated || currentUser.UserId is null)
             return AppErrors.UnauthorizedAccountAccess();
 
+        if (request.Amount <= 0)
+            return AppErrors.InvalidAmount();
+
         if (request.SourceAccountId == request.TargetAccountId)
             return AppErrors.SameAccountTransfer();
 
@@ -50,10 +54,12 @@ public sealed class TransferCommandHandler(
             request.Amount,
             requestingUserId);
 
-        if (connection.State != ConnectionState.Open)
-            await ((DbConnection)connection).OpenAsync(cancellationToken);
+        await connection.EnsureOpenAsync(cancellationToken);
 
-        await using var tx = await ((DbConnection)connection).BeginTransactionAsync(IsolationLevel.ReadCommitted, cancellationToken);
+        await using var tx = connection is DbConnection asyncConn
+            ? await asyncConn.BeginTransactionAsync(IsolationLevel.ReadCommitted, cancellationToken)
+            : (DbTransaction)connection.BeginTransaction(IsolationLevel.ReadCommitted);
+
         await dbContext.Database.UseTransactionAsync(tx, cancellationToken);
 
         var orderedIds = new[] { request.SourceAccountId, request.TargetAccountId }
@@ -90,6 +96,7 @@ public sealed class TransferCommandHandler(
                 request.TargetAccountId,
                 request.Amount);
 
+            await tx.RollbackAsync(cancellationToken);
             return AppErrors.SourceAccountNotFound(request.SourceAccountId);
         }
 
@@ -101,6 +108,7 @@ public sealed class TransferCommandHandler(
                 sourceAccount.CustomerId,
                 requestingUserId);
 
+            await tx.RollbackAsync(cancellationToken);
             return AppErrors.UnauthorizedAccountAccess();
         }
 
@@ -113,6 +121,7 @@ public sealed class TransferCommandHandler(
                 request.TargetAccountId,
                 request.Amount);
 
+            await tx.RollbackAsync(cancellationToken);
             return AppErrors.TargetAccountNotFound(request.TargetAccountId);
         }
 
@@ -125,6 +134,7 @@ public sealed class TransferCommandHandler(
                 sourceAccount.Status,
                 request.Amount);
 
+            await tx.RollbackAsync(cancellationToken);
             return AppErrors.AccountInactive(sourceAccount.AccountNumber);
         }
 
@@ -137,6 +147,7 @@ public sealed class TransferCommandHandler(
                 targetAccount.Status,
                 request.Amount);
 
+            await tx.RollbackAsync(cancellationToken);
             return AppErrors.AccountInactive(targetAccount.AccountNumber);
         }
 
@@ -150,6 +161,7 @@ public sealed class TransferCommandHandler(
                 targetAccount.Currency,
                 request.Amount);
 
+            await tx.RollbackAsync(cancellationToken);
             return AppErrors.CurrencyMismatch(sourceAccount.Currency, targetAccount.Currency);
         }
 
@@ -163,6 +175,7 @@ public sealed class TransferCommandHandler(
                 request.Amount,
                 sourceAccount.Currency);
 
+            await tx.RollbackAsync(cancellationToken);
             return AppErrors.InsufficientBalance(sourceAccount.Balance, request.Amount, sourceAccount.Currency);
         }
 

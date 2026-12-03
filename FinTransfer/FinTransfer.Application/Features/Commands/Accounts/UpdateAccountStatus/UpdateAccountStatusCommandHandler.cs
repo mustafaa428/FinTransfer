@@ -6,6 +6,7 @@ using FinTransfer.Application.Services.Abstract;
 using FinTransfer.Core.Results;
 using FinTransfer.Domain.Dtos.Accounts;
 using FinTransfer.Domain.Enums;
+using FinTransfer.Infrastructure.Extensions;
 using MediatR;
 using Microsoft.Extensions.Logging;
 
@@ -34,10 +35,11 @@ public sealed class UpdateAccountStatusCommandHandler(
             request.Status,
             currentUser.UserId);
 
-        if (connection.State != ConnectionState.Open)
-            await ((DbConnection)connection).OpenAsync(cancellationToken);
+        await connection.EnsureOpenAsync(cancellationToken);
 
-        await using var tx = await ((DbConnection)connection).BeginTransactionAsync(IsolationLevel.ReadCommitted, cancellationToken);
+        await using var tx = connection is DbConnection asyncConn
+            ? await asyncConn.BeginTransactionAsync(IsolationLevel.ReadCommitted, cancellationToken)
+            : (DbTransaction)connection.BeginTransaction(IsolationLevel.ReadCommitted);
 
         const string lockSql = """
             SELECT 
@@ -66,6 +68,7 @@ public sealed class UpdateAccountStatusCommandHandler(
                 "Account status update failed because account was not found. AccountId: {AccountId}",
                 request.AccountId);
 
+            await tx.RollbackAsync(cancellationToken);
             return AppErrors.AccountNotFound(request.AccountId);
         }
 
@@ -93,6 +96,7 @@ public sealed class UpdateAccountStatusCommandHandler(
                 account.Balance,
                 account.Currency);
 
+            await tx.RollbackAsync(cancellationToken);
             return AppErrors.CannotDeactivateAccountWithBalance(account.AccountNumber, account.Balance, account.Currency);
         }
 

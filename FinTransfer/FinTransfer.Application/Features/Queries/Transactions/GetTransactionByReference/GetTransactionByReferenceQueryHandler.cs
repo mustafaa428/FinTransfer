@@ -4,6 +4,7 @@ using FinTransfer.Application.Errors;
 using FinTransfer.Application.Services.Abstract;
 using FinTransfer.Core.Results;
 using FinTransfer.Domain.Dtos.Transactions;
+using FinTransfer.Infrastructure.Extensions;
 using MediatR;
 using Microsoft.Extensions.Logging;
 
@@ -34,6 +35,8 @@ public sealed class GetTransactionByReferenceQueryHandler(
             refNum,
             requestingUserId,
             isAdmin);
+
+        await connection.EnsureOpenAsync(cancellationToken);
 
         const string participantSql = """
             SELECT
@@ -98,8 +101,11 @@ public sealed class GetTransactionByReferenceQueryHandler(
             WHERE t."ReferenceNumber" = @ReferenceNumber;
             """;
 
-        var detail = await connection.QuerySingleAsync<TransactionDetailDto>(
+        var detail = await connection.QueryFirstOrDefaultAsync<TransactionDetailDto>(
             new CommandDefinition(detailSql, new { ReferenceNumber = refNum }, cancellationToken: cancellationToken));
+
+        if (detail is null)
+            return new Error("Transaction.NotFound", $"İşlem bulunamadı: {refNum}", 404);
 
         logger.LogDebug(
             "Transaction details retrieved successfully by reference. TransactionId: {TransactionId}, ReferenceNumber: {ReferenceNumber}, Type: {Type}, Status: {Status}",

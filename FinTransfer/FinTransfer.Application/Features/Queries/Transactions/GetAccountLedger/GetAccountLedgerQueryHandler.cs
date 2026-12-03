@@ -5,6 +5,7 @@ using FinTransfer.Application.Services.Abstract;
 using FinTransfer.Core.Results;
 using FinTransfer.Domain.Dtos.Common;
 using FinTransfer.Domain.Dtos.Transactions;
+using FinTransfer.Infrastructure.Extensions;
 using MediatR;
 using Microsoft.Extensions.Logging;
 
@@ -38,6 +39,8 @@ public sealed class GetAccountLedgerQueryHandler(
             isAdmin,
             request.Page,
             request.PageSize);
+
+        await connection.EnsureOpenAsync(cancellationToken);
 
         const string ownerSql = """
             SELECT "CustomerId"
@@ -99,7 +102,7 @@ public sealed class GetAccountLedgerQueryHandler(
             LEFT JOIN "Accounts" sourceAcc ON sourceAcc."Id" = t."SourceAccountId"
             LEFT JOIN "Accounts" targetAcc ON targetAcc."Id" = t."TargetAccountId"
             WHERE le."AccountId" = @AccountId
-            ORDER BY le."CreatedAt" DESC
+            ORDER BY le."CreatedAt" DESC, le."Id" DESC
             LIMIT @PageSize OFFSET @Offset;
             """;
 

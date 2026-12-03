@@ -9,6 +9,7 @@ using FinTransfer.Domain.Dtos.Transactions;
 using FinTransfer.Domain.Enums;
 using FinTransfer.Domain.Events;
 using FinTransfer.Infrastructure.Context;
+using FinTransfer.Infrastructure.Extensions;
 using MassTransit;
 using MediatR;
 using Microsoft.EntityFrameworkCore;
@@ -44,7 +45,7 @@ public sealed class WithdrawCommandHandler(
                 request.Amount,
                 currentUser.UserId.Value);
 
-            return new Error("Transaction.InvalidAmount", "İşlem tutarı sıfırdan büyük olmalıdır.", 400);
+            return AppErrors.InvalidAmount();
         }
 
         var requestingUserId = currentUser.UserId.Value;
@@ -56,10 +57,12 @@ public sealed class WithdrawCommandHandler(
             request.Amount,
             requestingUserId);
 
-        if (connection.State != ConnectionState.Open)
-            await ((DbConnection)connection).OpenAsync(cancellationToken);
+        await connection.EnsureOpenAsync(cancellationToken);
 
-        await using var tx = await ((DbConnection)connection).BeginTransactionAsync(IsolationLevel.ReadCommitted, cancellationToken);
+        await using var tx = connection is DbConnection asyncConn
+            ? await asyncConn.BeginTransactionAsync(IsolationLevel.ReadCommitted, cancellationToken)
+            : (DbTransaction)connection.BeginTransaction(IsolationLevel.ReadCommitted);
+
         await dbContext.Database.UseTransactionAsync(tx, cancellationToken);
 
         const string lockAccountSql = """
@@ -88,6 +91,7 @@ public sealed class WithdrawCommandHandler(
                 request.AccountId,
                 request.Amount);
 
+            await tx.RollbackAsync(cancellationToken);
             return AppErrors.AccountNotFound(request.AccountId);
         }
 
@@ -99,6 +103,7 @@ public sealed class WithdrawCommandHandler(
                 account.CustomerId,
                 requestingUserId);
 
+            await tx.RollbackAsync(cancellationToken);
             return AppErrors.UnauthorizedAccountAccess();
         }
 
@@ -111,6 +116,7 @@ public sealed class WithdrawCommandHandler(
                 account.Status,
                 request.Amount);
 
+            await tx.RollbackAsync(cancellationToken);
             return AppErrors.AccountInactive(account.AccountNumber);
         }
 
@@ -124,6 +130,7 @@ public sealed class WithdrawCommandHandler(
                 request.Amount,
                 account.Currency);
 
+            await tx.RollbackAsync(cancellationToken);
             return AppErrors.InsufficientBalance(account.Balance, request.Amount, account.Currency);
         }
 
@@ -140,7 +147,12 @@ public sealed class WithdrawCommandHandler(
             """;
 
         await connection.ExecuteAsync(
-            new CommandDefinition(updateAccountSql, new { BalanceAfter = balanceAfter, Now = now, request.AccountId }, transaction: tx, cancellationToken: cancellationToken));
+            new CommandDefinition(updateAccountSql, new
+            {
+                BalanceAfter = balanceAfter,
+                Now = now,
+                request.AccountId
+            }, transaction: tx, cancellationToken: cancellationToken));
 
         const string insertTransactionSql = """
             INSERT INTO "Transactions"

@@ -1,10 +1,12 @@
 ﻿using System.Data;
+using System.Data.Common;
 using Dapper;
 using FinTransfer.Application.Errors;
 using FinTransfer.Application.Services.Abstract;
 using FinTransfer.Core.Results;
 using FinTransfer.Domain.Dtos.Customers;
 using FinTransfer.Domain.Enums;
+using FinTransfer.Infrastructure.Extensions;
 using MediatR;
 using Microsoft.Extensions.Logging;
 using Npgsql;
@@ -33,6 +35,12 @@ public sealed class CreateCustomerCommandHandler(
 
         logger.LogInformation("Creating new customer account. Email: {Email}", email);
 
+        await connection.EnsureOpenAsync(cancellationToken);
+
+        await using var tx = connection is DbConnection asyncConn
+            ? await asyncConn.BeginTransactionAsync(IsolationLevel.ReadCommitted, cancellationToken)
+            : (DbTransaction)connection.BeginTransaction(IsolationLevel.ReadCommitted);
+
         const string checkExistsSql = """
             SELECT 
                 EXISTS(SELECT 1 FROM "Customers" WHERE "Email" = @Email) AS "EmailExists",
@@ -40,7 +48,11 @@ public sealed class CreateCustomerCommandHandler(
             """;
 
         var exists = await connection.QuerySingleAsync<(bool EmailExists, bool IdentityExists)>(
-            new CommandDefinition(checkExistsSql, new { Email = email, IdentityNumber = identityNumber }, cancellationToken: cancellationToken));
+            new CommandDefinition(
+                checkExistsSql,
+                new { Email = email, IdentityNumber = identityNumber },
+                transaction: tx,
+                cancellationToken: cancellationToken));
 
         if (exists.EmailExists)
         {
@@ -48,6 +60,7 @@ public sealed class CreateCustomerCommandHandler(
                 "Customer creation rejected due to duplicate email. Email: {Email}",
                 email);
 
+            await tx.RollbackAsync(cancellationToken);
             return AppErrors.DuplicateEmail(email);
         }
 
@@ -57,6 +70,7 @@ public sealed class CreateCustomerCommandHandler(
                 "Customer creation rejected due to duplicate identity number. Email: {Email}",
                 email);
 
+            await tx.RollbackAsync(cancellationToken);
             return AppErrors.DuplicateIdentityNumber(identityNumber);
         }
 
@@ -75,33 +89,37 @@ public sealed class CreateCustomerCommandHandler(
         try
         {
             await connection.ExecuteAsync(
-                new CommandDefinition(insertCustomerSql, new
-                {
-                    Id = customerId,
-                    FullName = fullName,
-                    Email = email,
-                    IdentityNumber = identityNumber,
-                    PasswordHash = passwordHash,
-                    Role = (int)role,
-                    CreatedAt = now
-                }, cancellationToken: cancellationToken));
+                new CommandDefinition(
+                    insertCustomerSql,
+                    new
+                    {
+                        Id = customerId,
+                        FullName = fullName,
+                        Email = email,
+                        IdentityNumber = identityNumber,
+                        PasswordHash = passwordHash,
+                        Role = (int)role,
+                        CreatedAt = now
+                    },
+                    transaction: tx,
+                    cancellationToken: cancellationToken));
         }
         catch (PostgresException ex) when (ex.SqlState == PostgresErrorCodes.UniqueViolation)
         {
+            await tx.RollbackAsync(cancellationToken);
+
             logger.LogWarning(
                 ex,
-                "Customer creation failed due to database unique constraint violation. Email: {Email}, Constraint: {Constraint}",
+                "Customer creation failed due to concurrent unique constraint violation. Email: {Email}, Constraint: {Constraint}",
                 email,
                 ex.ConstraintName);
 
-            if (ex.ConstraintName is not null &&
-                ex.ConstraintName.Contains("IdentityNumber", StringComparison.OrdinalIgnoreCase))
-            {
-                return AppErrors.DuplicateIdentityNumber(identityNumber);
-            }
-
-            return AppErrors.DuplicateEmail(email);
+            return ex.ConstraintName?.Contains("IdentityNumber", StringComparison.OrdinalIgnoreCase) == true
+                ? AppErrors.DuplicateIdentityNumber(identityNumber)
+                : AppErrors.DuplicateEmail(email);
         }
+
+        await tx.CommitAsync(cancellationToken);
 
         logger.LogInformation(
             "Customer created successfully. CustomerId: {CustomerId}, Email: {Email}, Role: {Role}",

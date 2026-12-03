@@ -4,6 +4,7 @@ using FinTransfer.Application.Errors;
 using FinTransfer.Application.Services.Abstract;
 using FinTransfer.Core.Results;
 using FinTransfer.Domain.Dtos.Transactions;
+using FinTransfer.Infrastructure.Extensions;
 using MediatR;
 using Microsoft.Extensions.Logging;
 
@@ -32,6 +33,8 @@ public sealed class GetTransactionByIdQueryHandler(
             request.TransactionId,
             requestingUserId,
             isAdmin);
+
+        await connection.EnsureOpenAsync(cancellationToken);
 
         const string participantSql = """
             SELECT
@@ -96,8 +99,11 @@ public sealed class GetTransactionByIdQueryHandler(
             WHERE t."Id" = @TransactionId;
             """;
 
-        var detail = await connection.QuerySingleAsync<TransactionDetailDto>(
+        var detail = await connection.QueryFirstOrDefaultAsync<TransactionDetailDto>(
             new CommandDefinition(detailSql, new { request.TransactionId }, cancellationToken: cancellationToken));
+
+        if (detail is null)
+            return new Error("Transaction.NotFound", $"İşlem bulunamadı: {request.TransactionId}", 404);
 
         logger.LogDebug(
             "Transaction details retrieved successfully. TransactionId: {TransactionId}, ReferenceNumber: {ReferenceNumber}, Type: {Type}, Status: {Status}",

@@ -4,6 +4,7 @@ using FinTransfer.Application.Errors;
 using FinTransfer.Application.Services.Abstract;
 using FinTransfer.Core.Results;
 using FinTransfer.Domain.Dtos.Accounts;
+using FinTransfer.Infrastructure.Extensions;
 using MediatR;
 using Microsoft.Extensions.Logging;
 
@@ -42,6 +43,8 @@ public sealed class GetCustomerAccountsQueryHandler(
 
             return AppErrors.UnauthorizedAccountAccess();
         }
+
+        await connection.EnsureOpenAsync(cancellationToken);
 
         const string customerExistsSql = """
             SELECT EXISTS(SELECT 1 FROM "Customers" WHERE "Id" = @CustomerId);

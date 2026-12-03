@@ -1,10 +1,12 @@
 ﻿using System.Data;
+using System.Data.Common;
 using Dapper;
 using FinTransfer.Application.Errors;
 using FinTransfer.Application.Services.Abstract;
 using FinTransfer.Core.Results;
 using FinTransfer.Domain.Dtos.Customers;
 using FinTransfer.Domain.Enums;
+using FinTransfer.Infrastructure.Extensions;
 using MediatR;
 using Microsoft.Extensions.Logging;
 using Npgsql;
@@ -48,6 +50,14 @@ public sealed class UpdateCustomerCommandHandler(
             return AppErrors.UnauthorizedAccountAccess();
         }
 
+        await connection.EnsureOpenAsync(cancellationToken);
+
+        await using var tx = connection is DbConnection asyncConn
+            ? await asyncConn.BeginTransactionAsync(IsolationLevel.ReadCommitted, cancellationToken)
+            : (DbTransaction)connection.BeginTransaction(IsolationLevel.ReadCommitted);
+
+        var email = request.Email.Trim().ToLowerInvariant();
+
         const string getCustomerSql = """
             SELECT 
                 "Id",
@@ -60,7 +70,8 @@ public sealed class UpdateCustomerCommandHandler(
                 END AS "Role",
                 "CreatedAt" AS "CreatedAtUtc"
             FROM "Customers"
-            WHERE "Id" = @CustomerId;
+            WHERE "Id" = @CustomerId
+            FOR UPDATE;
             """;
 
         var existing = await connection.QueryFirstOrDefaultAsync<CustomerDto>(
@@ -70,7 +81,7 @@ public sealed class UpdateCustomerCommandHandler(
                 AdminRole = (int)UserRole.Admin,
                 AdminRoleName = nameof(UserRole.Admin),
                 CustomerRoleName = nameof(UserRole.Customer)
-            }, cancellationToken: cancellationToken));
+            }, transaction: tx, cancellationToken: cancellationToken));
 
         if (existing is null)
         {
@@ -78,16 +89,18 @@ public sealed class UpdateCustomerCommandHandler(
                 "Customer profile update failed because customer was not found. CustomerId: {CustomerId}",
                 request.CustomerId);
 
+            await tx.RollbackAsync(cancellationToken);
             return AppErrors.CustomerNotFound(request.CustomerId);
         }
 
         var fullName = request.FullName.Trim();
-        var email = request.Email.Trim().ToLowerInvariant();
         var fullNameChanged = !string.Equals(existing.FullName, fullName, StringComparison.Ordinal);
         var emailChanged = !string.Equals(existing.Email, email, StringComparison.OrdinalIgnoreCase);
 
         if (!fullNameChanged && !emailChanged)
         {
+            await tx.CommitAsync(cancellationToken);
+
             logger.LogDebug(
                 "Customer profile update skipped (no changes detected). CustomerId: {CustomerId}",
                 existing.Id);
@@ -105,7 +118,11 @@ public sealed class UpdateCustomerCommandHandler(
                 """;
 
             var emailTaken = await connection.ExecuteScalarAsync<bool>(
-                new CommandDefinition(emailExistsSql, new { Email = email, request.CustomerId }, cancellationToken: cancellationToken));
+                new CommandDefinition(
+                    emailExistsSql,
+                    new { Email = email, request.CustomerId },
+                    transaction: tx,
+                    cancellationToken: cancellationToken));
 
             if (emailTaken)
             {
@@ -114,6 +131,7 @@ public sealed class UpdateCustomerCommandHandler(
                     request.CustomerId,
                     email);
 
+                await tx.RollbackAsync(cancellationToken);
                 return AppErrors.DuplicateEmail(email);
             }
         }
@@ -137,18 +155,22 @@ public sealed class UpdateCustomerCommandHandler(
                     Email = email,
                     UpdatedAt = now,
                     request.CustomerId
-                }, cancellationToken: cancellationToken));
+                }, transaction: tx, cancellationToken: cancellationToken));
         }
         catch (PostgresException ex) when (ex.SqlState == PostgresErrorCodes.UniqueViolation)
         {
+            await tx.RollbackAsync(cancellationToken);
+
             logger.LogWarning(
                 ex,
-                "Customer profile update failed due to database unique constraint violation. CustomerId: {CustomerId}, NewEmail: {NewEmail}",
+                "Customer profile update failed due to concurrent unique constraint violation. CustomerId: {CustomerId}, NewEmail: {NewEmail}",
                 request.CustomerId,
                 email);
 
             return AppErrors.DuplicateEmail(email);
         }
+
+        await tx.CommitAsync(cancellationToken);
 
         logger.LogInformation(
             "Customer profile updated successfully. CustomerId: {CustomerId}, EmailChanged: {EmailChanged}, UpdatedBy: {RequestingUserId}",

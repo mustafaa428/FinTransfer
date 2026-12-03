@@ -4,6 +4,7 @@ using FinTransfer.Application.Errors;
 using FinTransfer.Application.Services.Abstract;
 using FinTransfer.Core.Results;
 using FinTransfer.Domain.Dtos.Reports;
+using FinTransfer.Infrastructure.Extensions;
 using MediatR;
 using Microsoft.Extensions.Logging;
 
@@ -37,6 +38,8 @@ public sealed class GetAccountFinancialSummaryQueryHandler(
             isAdmin,
             request.StartDateUtc,
             request.EndDateUtc);
+
+        await connection.EnsureOpenAsync(cancellationToken);
 
         const string ownerSql = """
             SELECT "CustomerId"
@@ -100,13 +103,16 @@ public sealed class GetAccountFinancialSummaryQueryHandler(
                 a."Balance";
             """;
 
-        var summary = await connection.QuerySingleAsync<AccountFinancialSummaryDto>(
+        var summary = await connection.QueryFirstOrDefaultAsync<AccountFinancialSummaryDto>(
             new CommandDefinition(summarySql, new
             {
                 request.AccountId,
                 request.StartDateUtc,
                 request.EndDateUtc
             }, cancellationToken: cancellationToken));
+
+        if (summary is null)
+            return AppErrors.AccountNotFound(request.AccountId);
 
         logger.LogDebug(
             "Account financial summary retrieved successfully. AccountId: {AccountId}, AccountNumber: {AccountNumber}, Currency: {Currency}, TotalEntryCount: {TotalEntryCount}, TotalCreditAmount: {TotalCreditAmount}, TotalDebitAmount: {TotalDebitAmount}, NetChangeAmount: {NetChangeAmount}",

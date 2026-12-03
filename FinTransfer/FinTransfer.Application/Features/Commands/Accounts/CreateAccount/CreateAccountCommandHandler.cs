@@ -1,10 +1,12 @@
 ﻿using System.Data;
+using System.Data.Common;
 using Dapper;
 using FinTransfer.Application.Errors;
 using FinTransfer.Application.Services.Abstract;
 using FinTransfer.Core.Results;
 using FinTransfer.Domain.Dtos.Accounts;
 using FinTransfer.Domain.Enums;
+using FinTransfer.Infrastructure.Extensions;
 using MediatR;
 using Microsoft.Extensions.Logging;
 
@@ -43,6 +45,12 @@ public sealed class CreateAccountCommandHandler(
             request.CustomerId,
             request.Currency);
 
+        await connection.EnsureOpenAsync(cancellationToken);
+
+        await using var tx = connection is DbConnection asyncConn
+            ? await asyncConn.BeginTransactionAsync(IsolationLevel.ReadCommitted, cancellationToken)
+            : (DbTransaction)connection.BeginTransaction(IsolationLevel.ReadCommitted);
+
         const string getCustomerSql = """
             SELECT "FullName"
             FROM "Customers"
@@ -50,7 +58,11 @@ public sealed class CreateAccountCommandHandler(
             """;
 
         var customerFullName = await connection.QueryFirstOrDefaultAsync<string>(
-            new CommandDefinition(getCustomerSql, new { request.CustomerId }, cancellationToken: cancellationToken));
+            new CommandDefinition(
+                getCustomerSql,
+                new { request.CustomerId },
+                transaction: tx,
+                cancellationToken: cancellationToken));
 
         if (customerFullName is null)
         {
@@ -58,6 +70,7 @@ public sealed class CreateAccountCommandHandler(
                 "Account creation failed because customer was not found. CustomerId: {CustomerId}",
                 request.CustomerId);
 
+            await tx.RollbackAsync(cancellationToken);
             return AppErrors.CustomerNotFound(request.CustomerId);
         }
 
@@ -76,17 +89,23 @@ public sealed class CreateAccountCommandHandler(
             """;
 
         await connection.ExecuteAsync(
-            new CommandDefinition(insertAccountSql, new
-            {
-                Id = accountId,
-                request.CustomerId,
-                AccountNumber = accountNumber,
-                AccountName = accountName,
-                Currency = request.Currency.ToString(),
-                Balance = 0m,
-                Status = nameof(AccountStatus.Active),
-                CreatedAt = now
-            }, cancellationToken: cancellationToken));
+            new CommandDefinition(
+                insertAccountSql,
+                new
+                {
+                    Id = accountId,
+                    request.CustomerId,
+                    AccountNumber = accountNumber,
+                    AccountName = accountName,
+                    Currency = request.Currency.ToString(),
+                    Balance = 0m,
+                    Status = nameof(AccountStatus.Active),
+                    CreatedAt = now
+                },
+                transaction: tx,
+                cancellationToken: cancellationToken));
+
+        await tx.CommitAsync(cancellationToken);
 
         logger.LogInformation(
             "Account created successfully. AccountId: {AccountId}, CustomerId: {CustomerId}, AccountNumber: {AccountNumber}, Currency: {Currency}",

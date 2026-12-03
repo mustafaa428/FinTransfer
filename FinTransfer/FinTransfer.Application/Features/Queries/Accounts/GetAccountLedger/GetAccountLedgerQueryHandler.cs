@@ -6,6 +6,7 @@ using FinTransfer.Core.Results;
 using FinTransfer.Domain.Dtos.Common;
 using FinTransfer.Domain.Dtos.Ledger;
 using FinTransfer.Domain.Enums;
+using FinTransfer.Infrastructure.Extensions;
 using MediatR;
 using Microsoft.Extensions.Logging;
 
@@ -48,6 +49,8 @@ public sealed class GetAccountLedgerQueryHandler(
             request.PageSize,
             request.SortBy,
             request.SortDirection);
+
+        await connection.EnsureOpenAsync(cancellationToken);
 
         const string ownerSql = """
             SELECT "CustomerId"

@@ -1,5 +1,7 @@
 ﻿using System.Data;
 using Dapper;
+using FinTransfer.Application.Errors;
+using FinTransfer.Application.Services.Abstract;
 using FinTransfer.Core.Helpers;
 using FinTransfer.Core.Results;
 using FinTransfer.Domain.Dtos.Common;
@@ -17,6 +19,7 @@ public sealed record GetCustomersQuery(
 
 public sealed class GetCustomersQueryHandler(
     IDbConnection connection,
+    ICurrentUserService currentUser,
     ILogger<GetCustomersQueryHandler> logger)
     : IRequestHandler<GetCustomersQuery, Result<PagedResultDto<CustomerDto>>>
 {
@@ -24,9 +27,12 @@ public sealed class GetCustomersQueryHandler(
         GetCustomersQuery request,
         CancellationToken cancellationToken)
     {
+        if (!currentUser.IsAuthenticated || !currentUser.IsAdmin)
+            return AppErrors.UnauthorizedAccountAccess();
+
         var hasSearchFilter = !string.IsNullOrWhiteSpace(request.Search);
         var searchPattern = hasSearchFilter
-            ? $"%{TurkishTextHelper.NormalizeCase(request.Search!.Trim())}%"
+            ? $"%{EscapeLikePattern(TurkishTextHelper.NormalizeCase(request.Search!.Trim()))}%"
             : null;
 
         logger.LogDebug(
@@ -38,12 +44,12 @@ public sealed class GetCustomersQueryHandler(
         var offset = (request.PageNumber - 1) * request.PageSize;
 
         const string sql = """
-            SELECT COUNT(*)
+            SELECT COUNT(*)::int
             FROM "Customers"
             WHERE (@Search::text IS NULL
-                OR TRANSLATE(LOWER("FullName"), 'İIı', 'iii') LIKE @Search::text
-                OR TRANSLATE(LOWER("Email"), 'İIı', 'iii') LIKE @Search::text
-                OR "IdentityNumber" LIKE @Search::text);
+                OR TRANSLATE(LOWER("FullName"), 'İIı', 'iii') LIKE @Search::text ESCAPE '\'
+                OR TRANSLATE(LOWER("Email"), 'İIı', 'iii') LIKE @Search::text ESCAPE '\'
+                OR "IdentityNumber" LIKE @Search::text ESCAPE '\');
 
             SELECT 
                 "Id",
@@ -57,9 +63,9 @@ public sealed class GetCustomersQueryHandler(
                 "CreatedAt" AS "CreatedAtUtc"
             FROM "Customers"
             WHERE (@Search::text IS NULL
-                OR TRANSLATE(LOWER("FullName"), 'İIı', 'iii') LIKE @Search::text
-                OR TRANSLATE(LOWER("Email"), 'İIı', 'iii') LIKE @Search::text
-                OR "IdentityNumber" LIKE @Search::text)
+                OR TRANSLATE(LOWER("FullName"), 'İIı', 'iii') LIKE @Search::text ESCAPE '\'
+                OR TRANSLATE(LOWER("Email"), 'İIı', 'iii') LIKE @Search::text ESCAPE '\'
+                OR "IdentityNumber" LIKE @Search::text ESCAPE '\')
             ORDER BY "CreatedAt" DESC
             OFFSET @Offset ROWS FETCH NEXT @PageSize ROWS ONLY;
             """;
@@ -90,4 +96,10 @@ public sealed class GetCustomersQueryHandler(
             PageNumber: request.PageNumber,
             PageSize: request.PageSize));
     }
+
+    private static string EscapeLikePattern(string input) =>
+        input
+            .Replace(@"\", @"\\")
+            .Replace("%", @"\%")
+            .Replace("_", @"\_");
 }
