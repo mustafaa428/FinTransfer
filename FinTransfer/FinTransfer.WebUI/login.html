@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FinTransfer — Giriş ve Kayıt</title>
+  <link rel="stylesheet" href="./css/theme.css" />
+  <link rel="stylesheet" href="./css/layout.css" />
+  <link rel="stylesheet" href="./css/components.css" />
+  <link rel="stylesheet" href="./css/auth.css" />
+</head>
+<body>
+
+  <main class="auth-wrapper">
+    <section class="auth-shell">
+      <div class="auth-hero">
+        <div>
+          <div class="brand-cluster" style="margin-bottom:24px;">
+            <div class="brand-logo">FT</div>
+            <div class="brand-meta">
+              <span class="brand-title">FinTransfer</span>
+              <span class="brand-subtitle">Dijital Finans Platformu</span>
+            </div>
+          </div>
+
+          <h1 class="text-2xl" style="margin-bottom:12px;">
+            Çoklu Döviz Hesapları ve Anlık Para Transferi
+          </h1>
+          <p class="muted text-sm">
+            TRY, USD ve EUR hesaplarınızı tek noktadan yönetin, tüm hesap hareketlerinizi anlık olarak takip edin.
+          </p>
+
+          <div class="auth-features">
+            <div class="auth-feature-item">
+              <span class="badge badge-info">Defter</span>
+              <div>
+                <div class="text-sm" style="font-weight:600;">Detaylı Hesap Hareketleri</div>
+                <div class="text-xs muted">Her para yatırma, çekme ve transfer işlemi anlık bakiye bilgisiyle kayıt altına alınır.</div>
+              </div>
+            </div>
+            <div class="auth-feature-item">
+              <span class="badge badge-success">Güvenli</span>
+              <div>
+                <div class="text-sm" style="font-weight:600;">Otomatik Oturum Koruması</div>
+                <div class="text-xs muted">5 dakikalık aktif oturum koruması ve işlem öncesi onay adımları ile güvenli deneyim.</div>
+              </div>
+            </div>
+            <div class="auth-feature-item">
+              <span class="badge badge-warning">Döviz</span>
+              <div>
+                <div class="text-sm" style="font-weight:600;">TRY • USD • EUR Vadesiz Hesaplar</div>
+                <div class="text-xs muted">Saniyeler içinde yeni döviz hesapları açın ve hesaplar arası transfer yapın.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="text-xs muted">
+          FinTransfer Dijital Bankacılık
+        </div>
+      </div>
+
+      <div class="auth-panel">
+        <div class="tabs">
+          <button type="button" id="show-login-tab" class="tab-btn active">Giriş Yap</button>
+          <button type="button" id="show-register-tab" class="tab-btn">Yeni Kayıt</button>
+        </div>
+
+        <!-- GİRİŞ FORMU -->
+        <form id="login-form" class="form-grid">
+          <div class="form-group">
+            <label class="form-label" for="login-email">E-posta Adresi</label>
+            <input class="input" id="login-email" type="email" placeholder="ornek@fintransfer.com" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="login-password">Şifre</label>
+            <input class="input" id="login-password" type="password" placeholder="••••••••" required />
+          </div>
+          <button type="submit" id="login-submit-btn" class="btn btn-primary btn-block">
+            Güvenli Giriş Yap
+          </button>
+
+          <div style="margin-top:14px; padding-top:16px; border-top:1px solid var(--border-subtle);">
+            <div class="text-xs muted" style="font-weight:600;">Hızlı Demo Girişi</div>
+            <div class="demo-grid">
+              <button type="button" id="demo-customer-btn" class="demo-card-btn">
+                <span class="badge badge-info">Bireysel</span>
+                <strong class="text-xs">Müşteri Hesabı</strong>
+                <span class="text-xs muted mono">ahmet.yilmaz@...</span>
+              </button>
+              <button type="button" id="demo-manager-btn" class="demo-card-btn">
+                <span class="badge badge-warning">Yetkili</span>
+                <strong class="text-xs">Yetkili Hesabı</strong>
+                <span class="text-xs muted mono">admin@fintransfer...</span>
+              </button>
+            </div>
+          </div>
+        </form>
+
+        <!-- YENİ MÜŞTERİ KAYIT FORMU -->
+        <form id="register-form" class="form-grid hidden">
+          <div class="form-group">
+            <label class="form-label" for="reg-fullname">Ad Soyad</label>
+            <input class="input" id="reg-fullname" type="text" placeholder="Örn: Zeynep Kaya" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="reg-email">E-posta Adresi</label>
+            <input class="input" id="reg-email" type="email" placeholder="zeynep.kaya@fintransfer.com" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="reg-tckn">
+              <span>T.C. Kimlik Numarası (11 Hane)</span>
+              <button type="button" id="generate-tckn-btn" class="btn btn-ghost btn-sm" style="padding:2px 8px;">
+                Geçerli TCKN Üret
+              </button>
+            </label>
+            <input class="input mono" id="reg-tckn" type="text" maxlength="11" pattern="\d{11}" placeholder="11 haneli TCKN" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="reg-password">Şifre</label>
+            <input class="input" id="reg-password" type="password" placeholder="En az 6 karakter" required minlength="6" />
+          </div>
+          <button type="submit" id="register-submit-btn" class="btn btn-primary btn-block">
+            Kaydı Tamamla
+          </button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="./js/login.js"></script>
+</body>
+</html>

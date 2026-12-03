@@ -1,0 +1,215 @@
+:root {
+  /* Apple Light Mode System Palette */
+  --bg-canvas: #F5F5F7;
+  --bg-primary: #F2F2F7;
+  --bg-secondary: #FFFFFF;
+  --bg-elevated: #FFFFFF;
+  --bg-grouped: #E5E5EA;
+  --bg-glass: rgba(255, 255, 255, 0.72);
+  --bg-glass-heavy: rgba(255, 255, 255, 0.86);
+  --bg-input: #FFFFFF;
+
+  /* Hairline Borders & Translucent Highlights */
+  --border-subtle: rgba(60, 60, 67, 0.12);
+  --border-default: rgba(60, 60, 67, 0.18);
+  --border-highlight: rgba(255, 255, 255, 0.85);
+  --border-focus: #007AFF;
+
+  /* Apple System Accents */
+  --brand-primary: #007AFF;
+  --brand-primary-hover: #0066D6;
+  --brand-indigo: #5856D6;
+  --brand-gradient: linear-gradient(180deg, #0A84FF 0%, #007AFF 100%);
+
+  /* Card Surface Tints (Light, Crisp & Subtle Depth) */
+  --card-surface-try: linear-gradient(145deg, #FFFFFF 0%, #F0F7FF 100%);
+  --card-surface-usd: linear-gradient(145deg, #FFFFFF 0%, #F3F2FF 100%);
+  --card-surface-eur: linear-gradient(145deg, #FFFFFF 0%, #EFFBF5 100%);
+
+  /* Semantic Colors (Apple HIG Light) */
+  --color-success: #28CD41;
+  --color-success-text: #1B8A2E;
+  --color-success-bg: rgba(52, 199, 89, 0.12);
+  --color-success-border: rgba(52, 199, 89, 0.3);
+
+  --color-danger: #FF3B30;
+  --color-danger-text: #D7261E;
+  --color-danger-bg: rgba(255, 59, 48, 0.1);
+  --color-danger-border: rgba(255, 59, 48, 0.28);
+
+  --color-warning: #FF9500;
+  --color-warning-text: #B86800;
+  --color-warning-bg: rgba(255, 149, 0, 0.12);
+  --color-warning-border: rgba(255, 149, 0, 0.3);
+
+  --color-info: #007AFF;
+  --color-info-text: #0062CC;
+  --color-info-bg: rgba(0, 122, 255, 0.1);
+  --color-info-border: rgba(0, 122, 255, 0.26);
+
+  /* Typography - Native Apple System Font Stack & Optical Sizing */
+  --text-primary: #1D1D1F;
+  --text-secondary: #515154;
+  --text-muted: #86868B;
+  --text-inverse: #FFFFFF;
+
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Inter", "Segoe UI", Roboto, sans-serif;
+  --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Montserrat", sans-serif;
+  --font-mono: "SF Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Context-Aware Elevation & Soft Ambient Shadows */
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.04);
+  --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.04), 0 0 1px rgba(0, 0, 0, 0.08);
+  --shadow-md: 0 8px 24px -4px rgba(0, 0, 0, 0.06), 0 2px 6px rgba(0, 0, 0, 0.03);
+  --shadow-lg: 0 24px 48px -12px rgba(0, 0, 0, 0.16), 0 4px 16px rgba(0, 0, 0, 0.06);
+  --shadow-selected: 0 10px 28px -6px rgba(0, 122, 255, 0.18), 0 0 0 2px #007AFF;
+
+  /* Continuous Squircle-Inspired Radii */
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 26px;
+  --radius-full: 9999px;
+
+  /* Physics-Inspired Spring Curves */
+  --spring-snappy: cubic-bezier(0.22, 1, 0.36, 1);
+  --spring-bounce: cubic-bezier(0.34, 1.36, 0.64, 1);
+  --transition-fast: 140ms cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-normal: 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  font-size: 16px;
+}
+
+html, body {
+  min-height: 100vh;
+  background-color: var(--bg-canvas);
+  background-image:
+    radial-gradient(circle at 15% -5%, rgba(0, 122, 255, 0.05) 0%, transparent 45%),
+    radial-gradient(circle at 85% 0%, rgba(88, 86, 214, 0.04) 0%, transparent 45%);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  line-height: 1.48;
+  letter-spacing: -0.008em;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Size-Specific Optical Tracking & Leading */
+h1, h2, h3, h4, .brand-title {
+  font-family: var(--font-display);
+  color: var(--text-primary);
+  font-optical-sizing: auto;
+}
+
+h1, .text-2xl {
+  font-size: clamp(1.5rem, 2.4vw, 1.85rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+}
+
+h2, .text-xl {
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.22;
+  letter-spacing: -0.02em;
+}
+
+h3, .text-lg {
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.28;
+  letter-spacing: -0.015em;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1, "cv05" 1;
+}
+
+.mono {
+  font-family: var(--font-mono);
+}
+
+.hidden {
+  display: none !important;
+}
+
+.muted {
+  color: var(--text-secondary);
+}
+
+.text-xs {
+  font-size: 0.75rem;
+  line-height: 1.38;
+  letter-spacing: 0.008em;
+}
+
+.text-sm {
+  font-size: 0.875rem;
+  line-height: 1.42;
+  letter-spacing: -0.004em;
+}
+
+.text-base {
+  font-size: 0.9375rem;
+}
+
+/* Accessibility: Reduced Motion, Reduced Transparency, High Contrast */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 140ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  :root {
+    --bg-glass: #FFFFFF;
+    --bg-glass-heavy: #FFFFFF;
+  }
+  .topbar, .toast, .modal-backdrop {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+}
+
+@media (prefers-contrast: more) {
+  :root {
+    --border-subtle: rgba(0, 0, 0, 0.28);
+    --border-default: rgba(0, 0, 0, 0.42);
+    --text-secondary: #2C2C2E;
+  }
+}
+
+/* Subtle Light Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(60, 60, 67, 0.22);
+  border-radius: var(--radius-full);
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(60, 60, 67, 0.38);
+}

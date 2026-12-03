@@ -1,6 +1,6 @@
 # FinTransfer
 
-.NET 10 ile geliştirdiğim hesap ve para transferi backend projesi. Çift taraflı muhasebe defteri (ledger), yarış durumlarına (race condition) karşı satır kilitleme, MassTransit ile asenkron mesajlaşma ve log takibi gibi finansal sistemlerde kritik olan yapıları uçtan uca kurgulamak için yazdım.
+.NET 10 ile geliştirdiğim hesap ve para transferi backend projesi (ve bağımsız WebUI arayüzü). Çift taraflı muhasebe defteri (ledger), yarış durumlarına (race condition) karşı satır kilitleme, MassTransit ile asenkron mesajlaşma ve log takibi gibi finansal sistemlerde kritik olan yapıları uçtan uca kurgulamak için yazdım.
 
 > Mimari kararların, veritabanı tasarımının ve eşzamanlılık mantığının detayları için [ARCHITECTURE.md](./ARCHITECTURE.md) dosyasına bakabilirsin.
 
@@ -12,14 +12,15 @@
 
 ## Projede Neler Var?
 
-Solution toplam **9 projeden** oluşuyor:
+Solution toplam **9 projeden** ve bağımsız **1 WebUI arayüzünden** oluşuyor:
 
 * **FinTransfer.Domain:** Entity'ler (`Customer`, `Account`, `Transaction`, `LedgerEntry`, `DailySummaryReport`), enum'lar, event'ler (`TransactionCompletedEvent`) ve DTO'lar.
 * **FinTransfer.Core:** Exception fırlatmak yerine akışı kontrol etmek için yazdığım `Result` / `Result<T>` yapısı, `BaseValidator<T>` ve Türkçe karakter (`İ/I/ı`) aramalarını düzgün çalıştıran `TurkishTextHelper`.
 * **FinTransfer.Application:** MediatR CQRS handler'ları, validasyonlar, rol/sahiplik kontrolleri (`ICurrentUserService`) ve hata tanımları (`AppErrors`).
 * **FinTransfer.Infrastructure:** `AppDbContext` (EF Core + PostgreSQL + MassTransit Outbox/Inbox tabloları), Dapper bağlantısı, Redis session işlemleri ve SMTP e-posta servisi.
 * **FinTransfer.Migration:** Veritabanı tablolarını oluşturan ve test için hazır örnek müşteri/hesap verilerini basan bağımsız konsol uygulaması.
-* **FinTransfer.WebAPI:** Ana API projesi (`8090` portu). Swagger, health check, rate limiting ve Redis session yönetimi burada.
+* **FinTransfer.WebAPI:** Ana API projesi (`8090` portu). Swagger, health check, rate limiting, CORS yapılandırması ve Redis session yönetimi burada.
+* **FinTransfer.WebUI:** Backend'den bağımsız olarak HTML5, CSS3 ve modüler ES6 JavaScript ile geliştirilmiş tek sayfa (SPA) kullanıcı ve yönetici arayüzü.
 * **FinTransfer.Consumer:** MassTransit + RabbitMQ üzerinden gelen `TransactionCompletedEvent` mesajlarını dinleyip MailHog üzerinden işlem dekontu maili atan bağımsız worker servisi.
 * **FinTransfer.Hangfire:** Arka plan işlerini çalıştıran ve kendi izole PostgreSQL veritabanını kullanan Hangfire sunucusu (`8091` portu).
   * `BalanceReconciliationJob`: Hesap bakiyeleri ile `LedgerEntries` defterindeki `Credit - Debit` toplamını karşılaştırır, uyuşmazlık varsa kritik log basar.
@@ -51,6 +52,7 @@ FinTransfer/
 ├── FinTransfer.Infrastructure/  # EF Core, Dapper, Redis ve SMTP altyapısı
 ├── FinTransfer.Migration/       # DB migration ve seed uygulaması
 ├── FinTransfer.WebAPI/          # REST API (Port: 8090)
+├── FinTransfer.WebUI/           # Bağımsız Vanilla JS/HTML/CSS Web Arayüzü
 ├── FinTransfer.Consumer/        # MassTransit RabbitMQ consumer
 ├── FinTransfer.Hangfire/        # Hangfire dashboard ve periyodik job'lar (Port: 8091)
 ├── FinTransfer.Test/            # xUnit testleri ve k6 yük testi scripti
@@ -67,6 +69,8 @@ FinTransfer/
 
 ## Kurulum ve Çalıştırma
 
+### 1. Backend Servislerini Ayağa Kaldırma
+
 Projeyi doğrudan Docker Compose üzerinden ayağa kaldırıyorum. `.env` dosyasındaki varsayılan ayarlarla tüm servisler kendi izole ağında (`fintransfer-net`) çalışıyor. Bu şekilde projeyi ayağa kaldırmak proje henüz sunucuya gitmeden localde olası hataları erken tespit edip çözüme kavuşturmayı sağlıyor.
 
 Sistemi başlatmak için:
@@ -76,10 +80,19 @@ chmod +x deploy.sh
 ./deploy.sh
 ```
 
+### 2. Web Arayüzünü (FinTransfer.WebUI) Başlatma
+
+`FinTransfer.WebUI` backend projesinden bağımsız bir klasör olarak yapılandırılmıştır ve yerel ortamda **VS Code Live Server** (veya benzeri statik HTTP sunucusu) üzerinden çalıştırılır:
+
+1. Çalıştırmadan önce `FinTransfer.WebAPI/Program.cs` (veya `appsettings.json` içindeki `Cors:AllowedOrigins`) bölümünde arayüzün çalışacağı portların (`http://localhost:5500`, `http://127.0.0.1:5500` vb.) tanımlı olduğunu kontrol edin.
+2. `FinTransfer.WebUI/index.html` (veya `login.html`) dosyası üzerinden **Live Server** başlatın.
+3. **Host Eşleşmesi (Cookie Kuralı):** Oturum yönetimi `HttpOnly` + `SameSite=Lax` cookie ile çalıştığı için tarayıcıda açılan arayüz adresi ile `FinTransfer.WebUI/js/config.js` içindeki API adresi aynı hostu (`localhost` → `localhost` veya `127.0.0.1` → `127.0.0.1`) kullanacak şekilde dinamik olarak eşleştirilmiştir.
+
 ### Servisler ve Portlar
 
 | Servis / Araç | Adres / Port | Açıklama |
 | :--- | :--- | :--- |
+| **WebUI (Live Server)** | `http://localhost:5500` | Kullanıcı ve yönetici arayüzü (`FinTransfer.WebUI`) |
 | **WebAPI (Swagger)** | `http://localhost:8090/swagger` | Ana API ve uç nokta dokümantasyonu |
 | **Hangfire Dashboard** | `http://localhost:8091` | Arka plan işleri takip paneli |
 | **MailHog Arayüzü** | `http://localhost:8025` | Gelen işlem dekontu ve rapor mailleri |

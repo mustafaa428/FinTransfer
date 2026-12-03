@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FinTransfer — Hesaplar ve İşlemler</title>
+  <link rel="stylesheet" href="./css/theme.css" />
+  <link rel="stylesheet" href="./css/layout.css" />
+  <link rel="stylesheet" href="./css/components.css" />
+</head>
+<body>
+
+  <!-- ÜST NAVİGASYON BARI -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div style="display:flex; align-items:center; gap:20px;">
+        <a href="./index.html" class="brand-cluster">
+          <div class="brand-logo">FT</div>
+          <div class="brand-meta">
+            <span class="brand-title">FinTransfer</span>
+            <span class="brand-subtitle">Dijital Finans</span>
+          </div>
+        </a>
+
+        <nav class="nav-links">
+          <a href="./index.html" class="nav-link active">Hesaplarım</a>
+          <a href="./reports.html" id="nav-reports-link" class="nav-link hidden">Raporlar & Yönetim</a>
+        </nav>
+      </div>
+
+      <div class="topbar-controls">
+        <div id="session-timer-pill" class="session-pill" title="Kalan oturum süresi">
+          <span class="session-dot"></span>
+          <span>Oturum:</span>
+          <strong id="session-timer-text" class="tabular-nums mono">05:00</strong>
+        </div>
+
+        <div class="user-chip">
+          <div id="header-user-avatar" class="user-avatar">FT</div>
+          <span id="header-user-name" class="text-sm" style="font-weight:600;">Müşteri</span>
+          <span id="header-user-role" class="badge badge-info">Müşteri</span>
+        </div>
+
+        <button type="button" id="btn-open-profile" class="btn btn-secondary btn-sm">Profil</button>
+        <button type="button" id="btn-refresh-all" class="btn btn-secondary btn-sm" title="Verileri Yenile">Yenile</button>
+        <button type="button" id="btn-logout" class="btn btn-danger btn-sm">Çıkış</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ANA DASHBOARD -->
+  <main class="app-container">
+    <div class="dashboard-grid">
+      <!-- SOL SÜTUN: HESAPLAR & FİNANSAL ÖZET -->
+      <aside class="left-column">
+        <section class="panel">
+          <div class="panel-header">
+            <h2 class="panel-title">Vadesiz Hesaplarım</h2>
+            <button type="button" id="btn-open-new-account" class="btn btn-primary btn-sm">+ Yeni Hesap</button>
+          </div>
+          <div id="accounts-list" class="accounts-list"></div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-header">
+            <h2 class="panel-title">Seçili Hesap Özeti</h2>
+          </div>
+          <div class="metrics-grid-2">
+            <div class="stat-box">
+              <div class="stat-label">Toplam Giriş</div>
+              <div id="summary-total-inflow" class="stat-value tabular-nums amount-credit">-</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">Toplam Çıkış</div>
+              <div id="summary-total-outflow" class="stat-value tabular-nums amount-debit">-</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">Net Nakit Akışı</div>
+              <div id="summary-net-flow" class="stat-value tabular-nums">-</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">Toplam İşlem</div>
+              <div id="summary-tx-count" class="stat-value tabular-nums">0</div>
+            </div>
+          </div>
+        </section>
+      </aside>
+
+      <!-- SAĞ SÜTUN: HIZLI İŞLEM MERKEZİ & HESAP HAREKETLERİ -->
+      <div class="right-column">
+        <!-- SAĞ ÜST: HIZLI İŞLEM MERKEZİ -->
+        <section class="panel">
+          <div class="panel-header">
+            <h2 class="panel-title">Hızlı İşlem Merkezi</h2>
+            <span id="tx-active-account-banner" class="badge badge-info">Hesap seçilmedi</span>
+          </div>
+
+          <div class="tabs">
+            <button type="button" class="tab-btn active" data-tx-tab="deposit">Para Yatır</button>
+            <button type="button" class="tab-btn" data-tx-tab="withdraw">Para Çek</button>
+            <button type="button" class="tab-btn" data-tx-tab="transfer">Transfer Et</button>
+          </div>
+
+          <!-- PARA YATIR -->
+          <form id="form-deposit" class="form-grid">
+            <div class="form-row-2">
+              <div class="form-group">
+                <label class="form-label" for="deposit-amount">Yatırılacak Tutar</label>
+                <input class="input tabular-nums" id="deposit-amount" type="number" step="0.01" min="0.01" placeholder="0.00" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="deposit-description">İşlem Açıklaması</label>
+                <input class="input" id="deposit-description" type="text" placeholder="Örn: Nakit Yatırma" maxlength="200" />
+              </div>
+            </div>
+            <div style="display:flex; justify-content:flex-end;">
+              <button type="submit" class="btn btn-primary">Hesaba Para Yatır</button>
+            </div>
+          </form>
+
+          <!-- PARA ÇEK -->
+          <form id="form-withdraw" class="form-grid hidden">
+            <div class="form-row-2">
+              <div class="form-group">
+                <label class="form-label" for="withdraw-amount">Çekilecek Tutar</label>
+                <input class="input tabular-nums" id="withdraw-amount" type="number" step="0.01" min="0.01" placeholder="0.00" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="withdraw-description">İşlem Açıklaması</label>
+                <input class="input" id="withdraw-description" type="text" placeholder="Örn: Nakit Çekim" maxlength="200" />
+              </div>
+            </div>
+            <div style="display:flex; justify-content:flex-end;">
+              <button type="submit" class="btn btn-danger">Para Çekme İşlemini Başlat</button>
+            </div>
+          </form>
+
+          <!-- TRANSFER ET -->
+          <form id="form-transfer" class="form-grid hidden">
+            <div class="form-row-2">
+              <div class="form-group">
+                <label class="form-label" for="transfer-target-select">Kayıtlı Hesaplarımdan Seç</label>
+                <select class="select" id="transfer-target-select">
+                  <option value="">-- Kendi hesaplarımdan seç --</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="transfer-target-id">Hedef Hesap Numarası</label>
+                <input class="input mono text-xs" id="transfer-target-id" type="text" placeholder="Hedef hesap numarasını girin" required />
+              </div>
+            </div>
+            <div class="form-row-2">
+              <div class="form-group">
+                <label class="form-label" for="transfer-amount">Transfer Tutarı</label>
+                <input class="input tabular-nums" id="transfer-amount" type="number" step="0.01" min="0.01" placeholder="0.00" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="transfer-description">Transfer Açıklaması</label>
+                <input class="input" id="transfer-description" type="text" placeholder="Örn: Havale / Ödeme" maxlength="200" />
+              </div>
+            </div>
+            <div style="display:flex; justify-content:flex-end;">
+              <button type="submit" class="btn btn-primary">Transferi Onayla ve Gönder</button>
+            </div>
+          </form>
+        </section>
+
+        <!-- SAĞ ALT: HESAP HAREKETLERİ & REFERANS SORGULAMA -->
+        <section class="panel">
+          <div class="panel-header">
+            <h2 class="panel-title">Hesap Hareketleri</h2>
+            <form id="ref-search-form" class="input-group">
+              <input class="input mono text-xs" id="ref-search-input" type="text" placeholder="Referans No ile Sorgula..." style="width:220px;" />
+              <button type="submit" class="btn btn-secondary btn-sm">Sorgula</button>
+            </form>
+          </div>
+
+          <div id="ref-search-result" class="ref-result-box hidden"></div>
+
+          <div class="table-toolbar" style="margin-top:12px;">
+            <select id="ledger-filter-type" class="select" aria-label="İşlem Tipi Filtresi">
+              <option value="">Tüm İşlem Tipleri</option>
+              <option value="Deposit">Para Yatırma</option>
+              <option value="Withdrawal">Para Çekme</option>
+              <option value="Transfer">Transfer</option>
+            </select>
+
+            <select id="ledger-filter-direction" class="select" aria-label="Hareket Yönü Filtresi">
+              <option value="">Tüm Yönler</option>
+              <option value="Credit">Giriş (Credit)</option>
+              <option value="Debit">Çıkış (Debit)</option>
+            </select>
+
+            <input id="ledger-filter-start" class="input" type="datetime-local" title="Başlangıç Tarihi" />
+            <input id="ledger-filter-end" class="input" type="datetime-local" title="Bitiş Tarihi" />
+          </div>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Tarih</th>
+                  <th>Referans No</th>
+                  <th>İşlem Tipi</th>
+                  <th>Yön</th>
+                  <th>Açıklama</th>
+                  <th class="text-right">Tutar</th>
+                  <th class="text-right">İşlem Sonrası Bakiye</th>
+                </tr>
+              </thead>
+              <tbody id="ledger-tbody">
+                <tr>
+                  <td colspan="7" class="empty-state">Hesap hareketleri yükleniyor...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="pagination-bar">
+            <span id="ledger-pagination-info">Sayfa 1 / 1</span>
+            <div style="display:flex; gap:8px;">
+              <button type="button" id="ledger-prev-btn" class="btn btn-secondary btn-sm">← Önceki</button>
+              <button type="button" id="ledger-next-btn" class="btn btn-secondary btn-sm">Sonraki →</button>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <script type="module" src="./js/dashboard.js"></script>
+</body>
+</html>

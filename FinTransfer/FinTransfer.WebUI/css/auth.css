@@ -1,0 +1,110 @@
+/* Giriş & Kayıt Sayfası Özel Stilleri (Apple Light Aesthetic) */
+.auth-wrapper {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+
+.auth-shell {
+  width: 100%;
+  max-width: 1020px;
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+}
+
+.auth-hero {
+  padding: 44px;
+  background:
+    radial-gradient(circle at 0% 0%, rgba(0, 122, 255, 0.08), transparent 60%),
+    linear-gradient(165deg, #F8F9FB 0%, #EEF2F8 100%);
+  border-right: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 28px;
+}
+
+.auth-features {
+  display: grid;
+  gap: 12px;
+  margin-top: 26px;
+}
+
+.auth-feature-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow: var(--shadow-sm);
+}
+
+.auth-panel {
+  padding: 44px;
+  background: #FFFFFF;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.demo-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.demo-card-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  background: var(--bg-primary);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+  cursor: pointer;
+  text-align: left;
+  transition: transform var(--transition-fast), background-color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.demo-card-btn:hover {
+  border-color: rgba(0, 122, 255, 0.4);
+  background: #FFFFFF;
+  box-shadow: var(--shadow-sm);
+}
+
+.demo-card-btn:active {
+  transform: scale(0.97);
+}
+
+@media (max-width: 860px) {
+  .auth-shell {
+    grid-template-columns: 1fr;
+  }
+  .auth-hero {
+    border-right: none;
+    border-bottom: 1px solid var(--border-subtle);
+    padding: 30px;
+  }
+  .auth-panel {
+    padding: 30px;
+  }
+}
+
+@media (max-width: 500px) {
+  .demo-grid {
+    grid-template-columns: 1fr;
+  }
+}

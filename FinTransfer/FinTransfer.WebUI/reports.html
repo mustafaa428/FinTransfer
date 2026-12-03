@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FinTransfer — Raporlar ve Hesap Yönetimi</title>
+  <link rel="stylesheet" href="./css/theme.css" />
+  <link rel="stylesheet" href="./css/layout.css" />
+  <link rel="stylesheet" href="./css/components.css" />
+</head>
+<body>
+
+  <!-- ÜST NAVİGASYON BARI -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div style="display:flex; align-items:center; gap:20px;">
+        <a href="./index.html" class="brand-cluster">
+          <div class="brand-logo">FT</div>
+          <div class="brand-meta">
+            <span class="brand-title">FinTransfer</span>
+            <span class="brand-subtitle">Dijital Finans</span>
+          </div>
+        </a>
+
+        <nav class="nav-links">
+          <a href="./index.html" class="nav-link">Hesaplarım</a>
+          <a href="./reports.html" class="nav-link active">Raporlar & Yönetim</a>
+        </nav>
+      </div>
+
+      <div class="topbar-controls">
+        <div id="session-timer-pill" class="session-pill" title="Kalan oturum süresi">
+          <span class="session-dot"></span>
+          <span>Oturum:</span>
+          <strong id="session-timer-text" class="tabular-nums mono">05:00</strong>
+        </div>
+
+        <div class="user-chip">
+          <div id="header-user-avatar" class="user-avatar">FT</div>
+          <span id="header-user-name" class="text-sm" style="font-weight:600;">Yetkili</span>
+          <span id="header-user-role" class="badge badge-warning">Yetkili</span>
+        </div>
+
+        <button type="button" id="btn-refresh-reports" class="btn btn-secondary btn-sm">Yenile</button>
+        <button type="button" id="btn-logout" class="btn btn-danger btn-sm">Çıkış</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- RAPORLAR & YÖNETİM -->
+  <main class="app-container">
+    <div class="management-stack">
+      <div class="panel-header" style="margin-bottom:0;">
+        <div>
+          <h1 class="text-xl">Genel Raporlar & Hesap Yönetimi</h1>
+          <p class="text-xs muted">Genel özet metrikleri, günlük/periyodik raporlar ve müşteri hesap durum kontrolleri</p>
+        </div>
+      </div>
+
+      <!-- Genel Özet -->
+      <div class="metrics-grid-4">
+        <div class="panel stat-box">
+          <div class="stat-label">Toplam Müşteri</div>
+          <div id="stat-customers" class="stat-value tabular-nums">-</div>
+        </div>
+        <div class="panel stat-box">
+          <div class="stat-label">Toplam Hesap</div>
+          <div id="stat-accounts" class="stat-value tabular-nums">-</div>
+        </div>
+        <div class="panel stat-box">
+          <div class="stat-label">Aktif Hesap Sayısı</div>
+          <div id="stat-active-accounts" class="stat-value tabular-nums">-</div>
+        </div>
+        <div class="panel stat-box">
+          <div class="stat-label">Toplam Finansal İşlem</div>
+          <div id="stat-transactions" class="stat-value tabular-nums">-</div>
+        </div>
+      </div>
+
+      <div class="management-grid-2">
+        <!-- Sol: Müşteri Arama ve Hesap Active/Passive Yönetimi -->
+        <div class="panel">
+          <div class="panel-header">
+            <h2 class="panel-title">Müşteri Listesi & Hesap Durum Kontrolü</h2>
+            <form id="customer-search-form" class="input-group">
+              <input id="customer-search-input" class="input text-xs" type="text" placeholder="Ad veya e-posta ara..." />
+              <button type="submit" class="btn btn-secondary btn-sm">Ara</button>
+            </form>
+          </div>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Ad Soyad</th>
+                  <th>E-posta</th>
+                  <th>Müşteri No</th>
+                  <th class="text-right">Hesaplar</th>
+                </tr>
+              </thead>
+              <tbody id="customers-tbody">
+                <tr><td colspan="4" class="empty-state">Yükleniyor...</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div id="selected-customer-accounts" class="ref-result-box hidden" style="margin-top:16px;"></div>
+        </div>
+
+        <!-- Sağ: Günlük ve Periyodik Raporlar -->
+        <div class="panel">
+          <div class="panel-header">
+            <h2 class="panel-title">Periyodik & Günlük Raporlar</h2>
+            <div style="display:flex; gap:6px;">
+              <select id="periodic-period" class="select text-xs" style="padding:5px 10px;">
+                <option value="Daily">Günlük</option>
+                <option value="Weekly">Haftalık</option>
+                <option value="Monthly">Aylık</option>
+              </select>
+              <select id="periodic-currency" class="select text-xs" style="padding:5px 10px;">
+                <option value="">Tüm Dövizler</option>
+                <option value="TRY">TRY</option>
+                <option value="USD">USD</option>
+                <option value="EUR">EUR</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="periodic-summary" style="margin-bottom:16px;"></div>
+
+          <div class="panel-header" style="margin-top:14px;">
+            <h3 class="text-sm">Günlük Özet Tablosu</h3>
+            <select id="daily-currency" class="select text-xs" style="padding:5px 10px; width:auto;">
+              <option value="">Tüm Para Birimleri</option>
+              <option value="TRY">TRY</option>
+              <option value="USD">USD</option>
+              <option value="EUR">EUR</option>
+            </select>
+          </div>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Tarih</th>
+                  <th>Döviz</th>
+                  <th class="text-right">Toplam Giriş</th>
+                  <th class="text-right">Toplam Çıkış</th>
+                </tr>
+              </thead>
+              <tbody id="daily-tbody">
+                <tr><td colspan="4" class="empty-state">Yükleniyor...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script type="module" src="./js/reports.js"></script>
+</body>
+</html>
